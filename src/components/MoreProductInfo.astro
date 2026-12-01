@@ -1,0 +1,32 @@
+---
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' }
+const {lang = 'fr'} = Astro.props;
+const labels = {
+  fr: {text: 'Plus d’infos', label: 'Voir les présentations des modèles et les vidéos plus bas'},
+  it: {text: 'Altre info', label: 'Vedi le presentazioni dei modelli e i video più in basso'},
+  en: {text: 'More info', label: 'See model presentations and videos further down'},
+  de: {text: 'Mehr Infos', label: 'Modellvorstellungen und Videos weiter unten ansehen'},
+};
+const text = labels[lang];
+---
+<div class="more-info-position">
+  <a class="more-product-info" href="#informations-produits" aria-label={text.label}>
+    <span>{text.text}</span>
+    <svg viewBox="0 0 32 52" width="32" height="52" aria-hidden="true"><path d="M16 3v44M4 35l12 12 12-12" /></svg>
+  </a>
+</div>
+<script>
+  const indicator = document.querySelector<HTMLElement>('.more-info-position');
+  const target = document.getElementById('informations-produits');
+  if (indicator && target) {
+    const update = () => {
+      indicator.classList.toggle('has-reached-info', target.getBoundingClientRect().top < window.innerHeight * 0.8);
+    };
+    window.addEventListener('scroll', update, {passive: true});
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
+<style>
+.more-info-position{position:fixed;z-index:3;right:18px;top:50%;transform:translateY(-50%)}.more-product-info{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:84px;padding:12px 8px;border:1px solid #ff5959;border-radius:8px;background:#10171df2;color:#ff5959;text-align:center;text-decoration:none;font-size:14px;font-weight:700;line-height:1.35}.more-product-info svg{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.more-product-info:hover{background:#26333b;color:#fff}.more-product-info:focus-visible{outline:2px solid #fff;outline-offset:4px}.has-reached-info{visibility:hidden;pointer-events:none}@media(max-width:1050px){.more-info-position{position:static;transform:none;display:flex;justify-content:flex-end;margin-top:24px}.more-product-info{max-width:none;flex-direction:row;padding:10px 16px}.more-product-info svg{width:24px;height:38px}.has-reached-info{visibility:visible;pointer-events:auto}}
+</style>
