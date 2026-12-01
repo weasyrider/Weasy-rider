@@ -2,10 +2,10 @@
 interface Props { model: string; lang?: 'fr' | 'it' | 'en' | 'de' }
 const { model, lang = 'fr' } = Astro.props;
 const translations = {
-  fr: { message: 'Photo du kit détaillé, à venir.', close: 'Fermer' },
-  it: { message: 'Foto dettagliata del kit, in arrivo.', close: 'Chiudi' },
-  en: { message: 'Detailed photo of the kit, coming soon.', close: 'Close' },
-  de: { message: 'Detailliertes Foto des Kits folgt in Kürze.', close: 'Schließen' },
+  fr: { message: 'Photo du kit détaillé, très prochainement.', close: 'Fermer' },
+  it: { message: 'Foto dettagliata del kit, molto presto.', close: 'Chiudi' },
+  en: { message: 'Detailed photo of the kit, coming very soon.', close: 'Close' },
+  de: { message: 'Detailliertes Foto des Kits folgt in allernächster Zeit.', close: 'Schließen' },
 };
 const text = translations[lang];
 const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`;
