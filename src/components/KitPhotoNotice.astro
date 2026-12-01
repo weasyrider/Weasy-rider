@@ -1,0 +1,29 @@
+---
+interface Props { model: string; lang?: 'fr' | 'it' | 'en' | 'de' }
+const { model, lang = 'fr' } = Astro.props;
+const translations = {
+  fr: { message: 'Photo du kit détaillé, à venir.', close: 'Fermer' },
+  it: { message: 'Foto dettagliata del kit, in arrivo.', close: 'Chiudi' },
+  en: { message: 'Detailed photo of the kit, coming soon.', close: 'Close' },
+  de: { message: 'Detailliertes Foto des Kits folgt in Kürze.', close: 'Schließen' },
+};
+const text = translations[lang];
+const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`;
+---
+<button type="button" class="kit-photo-trigger" data-kit-photo={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>{model}</button>
+<dialog id={dialogId} class="kit-photo-notice" aria-labelledby={`${dialogId}-title`} aria-describedby={`${dialogId}-message`}>
+  <h2 id={`${dialogId}-title`}>{model}</h2>
+  <p id={`${dialogId}-message`}>{text.message}</p>
+  <form method="dialog"><button type="submit" autofocus>{text.close}</button></form>
+</dialog>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-kit-photo]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const dialog = document.getElementById(button.dataset.kitPhoto ?? '');
+      if (dialog instanceof HTMLDialogElement) dialog.showModal();
+    });
+  });
+</script>
+<style>
+.kit-photo-trigger{display:inline;padding:0;border:0;background:none;color:#ff5959;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.kit-photo-trigger:focus-visible{outline:2px solid currentColor;outline-offset:4px}.kit-photo-notice{box-sizing:border-box;width:min(420px,calc(100% - 40px));padding:28px;border:1px solid #ff5959;border-radius:8px;background:#17232b;color:#fff;box-shadow:0 12px 50px #0006}.kit-photo-notice::backdrop{background:#0009}.kit-photo-notice h2{margin:0 0 16px;font-size:23px}.kit-photo-notice p{margin:0 0 24px;color:#fff;font-size:18px;line-height:1.6}.kit-photo-notice form{margin:0;text-align:right}.kit-photo-notice form button{padding:10px 20px;border:0;border-radius:4px;background:#c4162a;color:#fff;font:inherit;font-weight:700;cursor:pointer}.kit-photo-notice form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+</style>
