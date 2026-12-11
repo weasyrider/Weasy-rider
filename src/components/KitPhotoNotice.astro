@@ -2,19 +2,23 @@
 interface Props { model: string; lang?: 'fr' | 'it' | 'en' | 'de' }
 const { model, lang = 'fr' } = Astro.props;
 const translations = {
-  fr: { message: 'Photo du kit détaillé, très prochainement.', close: 'Fermer' },
-  it: { message: 'Foto dettagliata del kit, molto presto.', close: 'Chiudi' },
-  en: { message: 'Detailed photo of the kit, coming very soon.', close: 'Close' },
-  de: { message: 'Detailliertes Foto des Kits folgt in allernächster Zeit.', close: 'Schließen' },
+  fr: { message: 'Photo du kit détaillé, très prochainement.', close: 'Fermer', gallery: 'Photos du kit', labels: ['Kit complet', 'Faisceau Weasy Rider', 'Module WAM', 'Voyant et connecteur', 'Connecteurs', 'Voyant warning'] },
+  it: { message: 'Foto dettagliata del kit, molto presto.', close: 'Chiudi', gallery: 'Foto del kit', labels: ['Kit completo', 'Cablaggio Weasy Rider', 'Modulo WAM', 'Spia e connettore', 'Connettori', 'Spia delle quattro frecce'] },
+  en: { message: 'Detailed photo of the kit, coming very soon.', close: 'Close', gallery: 'Kit photos', labels: ['Complete kit', 'Weasy Rider wiring harness', 'WAM module', 'Indicator and connector', 'Connectors', 'Hazard warning indicator'] },
+  de: { message: 'Detailliertes Foto des Kits folgt in allernächster Zeit.', close: 'Schließen', gallery: 'Fotos des Kits', labels: ['Komplettes Kit', 'Weasy Rider Kabelbaum', 'WAM-Modul', 'Kontrollleuchte und Stecker', 'Steckverbinder', 'Warnblink-Kontrollleuchte'] },
 };
 const text = translations[lang];
+const hasPhotos = model !== 'V7';
+const photos = ['kit-complet', 'faisceau', 'wam', 'voyant-connecteur', 'connecteurs', 'voyant'];
 const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`;
 ---
 <button type="button" class="kit-photo-trigger" data-kit-photo={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>{model}</button>
-<dialog id={dialogId} class="kit-photo-notice" aria-labelledby={`${dialogId}-title`} aria-describedby={`${dialogId}-message`}>
-  <h2 id={`${dialogId}-title`}>{model}</h2>
-  <p id={`${dialogId}-message`}>{text.message}</p>
-  <form method="dialog"><button type="submit" autofocus>{text.close}</button></form>
+<dialog id={dialogId} class:list={['kit-photo-notice', { 'has-photos': hasPhotos }]} aria-labelledby={`${dialogId}-title`}>
+  <header><h2 id={`${dialogId}-title`}>{hasPhotos ? `${text.gallery} — ${model}` : model}</h2><form method="dialog"><button type="submit" autofocus>{text.close}</button></form></header>
+  {hasPhotos ? <div class="kit-gallery">
+    <figure><img class="kit-gallery-main" src={`/images/kits/${photos[0]}.webp`} alt={text.labels[0]} width="1600" height="1321" loading="lazy" /><figcaption aria-live="polite">{text.labels[0]}</figcaption></figure>
+    <div class="kit-thumbnails">{photos.map((photo, index) => <button type="button" class="kit-thumbnail" data-kit-image={`/images/kits/${photo}.webp`} data-kit-label={text.labels[index]} aria-label={text.labels[index]} aria-pressed={index === 0 ? 'true' : 'false'}><img src={`/images/kits/${photo}.webp`} alt="" width="90" height="70" loading="lazy" /><span>{text.labels[index]}</span></button>)}</div>
+  </div> : <p>{text.message}</p>}
 </dialog>
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-kit-photo]').forEach((button) => {
@@ -23,7 +27,37 @@ const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`
       if (dialog instanceof HTMLDialogElement) dialog.showModal();
     });
   });
+  document.querySelectorAll<HTMLButtonElement>('[data-kit-image]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const gallery = button.closest('.kit-gallery');
+      const image = gallery?.querySelector<HTMLImageElement>('.kit-gallery-main');
+      const caption = gallery?.querySelector('figcaption');
+      if (!image || !caption) return;
+      image.src = button.dataset.kitImage ?? '';
+      image.alt = button.dataset.kitLabel ?? '';
+      caption.textContent = image.alt;
+      gallery?.querySelectorAll('[data-kit-image]').forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+    });
+  });
 </script>
 <style>
-.kit-photo-trigger{display:inline;padding:0;border:0;background:none;color:#ff5959;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}.kit-photo-trigger:focus-visible{outline:2px solid currentColor;outline-offset:4px}.kit-photo-notice{box-sizing:border-box;width:min(420px,calc(100% - 40px));padding:28px;border:1px solid #ff5959;border-radius:8px;background:#17232b;color:#fff;box-shadow:0 12px 50px #0006}.kit-photo-notice::backdrop{background:#0009}.kit-photo-notice h2{margin:0 0 16px;font-size:23px}.kit-photo-notice p{margin:0 0 24px;color:#fff;font-size:18px;line-height:1.6}.kit-photo-notice form{margin:0;text-align:right}.kit-photo-notice form button{padding:10px 20px;border:0;border-radius:4px;background:#c4162a;color:#fff;font:inherit;font-weight:700;cursor:pointer}.kit-photo-notice form button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kit-photo-trigger{display:inline;padding:0;border:0;background:none;color:#ff5959;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.kit-photo-trigger:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.kit-photo-notice{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100svh - 32px);padding:24px;border:1px solid #ff5959;border-radius:8px;background:#17232b;color:#fff;box-shadow:0 12px 50px #0006;overflow:auto}
+.kit-photo-notice.has-photos{width:min(920px,calc(100% - 32px))}
+.kit-photo-notice::backdrop{background:#000b}
+.kit-photo-notice header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}
+.kit-photo-notice h2{margin:0;font-size:23px;line-height:1.3}
+.kit-photo-notice p{margin:0;color:#fff;font-size:18px;line-height:1.6}
+.kit-photo-notice form{margin:0;flex-shrink:0}
+.kit-photo-notice form button{padding:9px 15px;border:0;border-radius:4px;background:#c4162a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.kit-photo-notice button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.kit-gallery figure{margin:0;text-align:center}
+.kit-gallery-main{display:block;width:100%;height:min(52svh,510px);object-fit:contain;background:#0c1318;border-radius:5px}
+.kit-gallery figcaption{margin:10px 0 16px;font-size:16px;color:#fff}
+.kit-thumbnails{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.kit-thumbnail{min-width:0;padding:5px;border:1px solid #74818a;border-radius:5px;background:#101a21;color:#fff;cursor:pointer;font:inherit;font-size:12px;line-height:1.3}
+.kit-thumbnail[aria-pressed=true]{border:2px solid #ff5959;padding:4px}
+.kit-thumbnail img{display:block;width:100%;height:64px;object-fit:contain;margin-bottom:5px}
+@media(max-width:600px){.kit-photo-notice{padding:16px}.kit-photo-notice h2{font-size:18px}.kit-photo-notice form button{font-size:14px}.kit-gallery-main{height:40svh}.kit-thumbnails{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kit-thumbnail img{height:46px}}
 </style>
