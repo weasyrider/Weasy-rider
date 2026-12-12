@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-interface Props { lang?: 'fr' | 'it' | 'en' | 'de' }
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
 const {lang = 'fr'} = Astro.props;
 const content = {
   fr: {
@@ -23,6 +23,13 @@ const content = {
     alt: 'Illustrative image: a smiling rider discovers his Weasy Rider kit in a workshop beside a V100 Mandello and a Stelvio with their indicators illuminated.',
     caption: 'Illustrative image generated and edited using AI.',
     scaleNote: 'The wiring harness and WAM appear considerably larger in this illustration than they are in real life. The photo does not show their actual scale.',
+  },
+  es: {
+    title: "Nuestros clientes están contentos",
+    intro: "El placer de equipar tu Moto Guzzi con Weasy Rider.",
+    alt: "Imagen ilustrativa: un motorista sonriente descubre su kit Weasy Rider en un taller junto a una V100 Mandello y una Stelvio con los intermitentes iluminados.",
+    caption: "Imagen ilustrativa generada y editada mediante IA.",
+    scaleNote: "El cableado y el WAM parecen considerablemente más grandes en esta ilustración que en la vida real. La foto no muestra su escala real.",
   },
   de: {
     title: 'Unsere Kunden sind zufrieden',

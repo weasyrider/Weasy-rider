@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="es" title="Inicio" description="Luces de emergencia automáticas para tu Moto Guzzi. Tú decides cuándo activarlas.">
+  <main>
+    <section class="hero">
+<div class="made-in-france">
+  <div class="made-in-france-text">
+    EL CORAZÓN DEL EQUIPO<br />
+    ESTÁ FABRICADO EN FRANCIA
+  </div>
+  <div class="french-flag"></div>
+ <img class="france-map" src="/images/france.svg" alt="Mapa de Francia" />
+</div>
+
+      <div class="hero-copy"><h1>Luces de emergencia automáticas,<br />así de sencillo.</h1><div class="red-rule"></div><h2>Tú decides.<br />Weasy Rider se encarga del resto.</h2><p>Activa manualmente las luces de emergencia. Se interrumpen al usar un intermitente y se reactivan automáticamente al cancelarlo. Tú mantienes el control en todo momento.</p><p class="warranty-note">El cableado original de tu motocicleta permanece intacto, preservando la garantía del fabricante.</p><div class="compatible">Compatible con <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (en desarrollo)</span></b></div><a class="order-button" href="/es/contact/#haut-de-page">Pedir mi kit</a></div>
+    </section>
+    <section class="benefits" aria-label="Beneficios de Weasy Rider">
+      <div class="benefits-list">
+        <h2 class="benefits-title">La magia del kit Weasy Rider</h2>
+        <article class="benefit"><div class="benefit-icon">☝</div><h3>Activación manual</h3><div class="red-rule"></div><p>Tú decides cuándo encender las luces de emergencia.</p></article>
+        <article class="benefit"><div class="benefit-icon">↔</div><h3>Gestión automática</h3><div class="red-rule"></div><p>Las luces de emergencia se interrumpen al usar un intermitente y se reactivan cuando lo cancelas.</p></article>
+        <article class="benefit"><div class="benefit-icon">♢</div><h3>Tú mantienes el control</h3><div class="red-rule"></div><p>Mantienes el control en todo momento.</p></article>
+      </div>
+      <div class="product-promo"><div class="product-promo-photo"><div class="warning-image">
+          <img src="/images/tableau-de-bord-v100.webp" alt="Cuadro de instrumentos de la Moto Guzzi V100 Mandello" width="1024" height="683" />
+          <div class="warning-demo" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 4 21 20H3Z M12 9v5 M12 16v1" /></svg>
+          </div>
+          <div class="warning-controls warning-controls-with-pointers" role="group" aria-label="Mandos de los intermitentes">
+            <button type="button" data-direction aria-label="Intermitente izquierdo">←</button>
+            <button type="button" data-reset aria-label="Cancelar el intermitente">●</button>
+            <button type="button" data-direction aria-label="Intermitente derecho">→</button>
+          </div>
+          <div class="warning-test-callout" aria-hidden="true">Pruébalo aquí<span>↓</span><span>↓</span><span class="warning-test-diagonal">↓</span></div>
+          </div><p class="warning-help" aria-live="polite"><strong class="warning-click">Haz clic</strong> <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, y después haz clic rápidamente en <span class="warning-key warning-reset-key">●</span>.</p>
+        </div><div class="product-promo-copy"><div><h3>Un indicador LED<br />discreto y eficaz</h3><div class="red-rule"></div><p>El indicador de luz de emergencia se encuentra en el carenado de cara al conductor, donde es fácil de ver sin obstruir la vista.</p><div class="red-rule"></div><p>Fácil de ver sin distracciones.</p></div><div><h3>Un kit completo diseñado para tu Moto Guzzi</h3><ul><li>Módulo electrónico</li><li>Cableado específico del modelo</li><li>Conectores compatibles</li><li>Instrucciones de instalación</li></ul><a href="/es/produits/">Descubre el kit　→</a></div></div></div>
+    </section>
+  </main>
+</BaseLayout>
+
+
+<style>
+  .warranty-note {
+    color: #ff5959;
+    font-weight: 700;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .warranty-note {
+      animation: warranty-blink 1.5s ease-in-out 10;
+    }
+  }
+
+  @keyframes warranty-blink {
+    50% {
+      opacity: 0.55;
+    }
+  }
+</style>
+<script>
+  for (const demo of document.querySelectorAll('.product-promo-photo')) {
+    const lamp = demo.querySelector('.warning-demo');
+    const help = demo.querySelector('.warning-help');
+    let lastDirection = -Infinity;
+    let active = false;
+    let timeout = 0;
+    const gestureWindow = 1000;
+
+    for (const direction of demo.querySelectorAll('[data-direction]')) {
+      direction.addEventListener('click', () => {
+        lastDirection = performance.now();
+        clearTimeout(timeout);
+        help.innerHTML = '<strong class="warning-click">Haz clic</strong> <span class="warning-key warning-reset-key">●</span>.';
+        timeout = window.setTimeout(() => {
+          help.innerHTML = '<strong class="warning-click">Haz clic</strong> <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, y después haz clic rápidamente en <span class="warning-key warning-reset-key">●</span>.';
+        }, gestureWindow);
+      });
+    }
+
+    demo.querySelector('[data-reset]').addEventListener('click', () => {
+      if (performance.now() - lastDirection > gestureWindow) return;
+      lastDirection = -Infinity;
+      clearTimeout(timeout);
+      active = !active;
+      lamp.classList.toggle('is-blinking', active);
+      help.innerHTML = active ? 'Luces de emergencia encendidas. Repite la secuencia para apagarlas.' : 'Luces de emergencia apagadas. <strong class="warning-click">Haz clic</strong> <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, y después haz clic en <span class="warning-key warning-reset-key">●</span>.';
+    });
+  }
+</script>

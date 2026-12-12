@@ -162,5 +162,46 @@
         "Tally gibt an, Formulardaten in der Europäischen Union zu speichern. Bestimmte Kinsta-Hostingdienste können internationale Übermittlungen erfordern. Der Auftragsverarbeitungsvertrag sieht hierfür Standardvertragsklauseln und die anwendbaren Anpassungen vor. Die Dokumente der Anbieter sind unten verlinkt; bei Fragen zu deinen Daten wende dich an Weasy Rider."
       ]
     ]
+  },
+  "es": {
+    "title": "Privacidad y datos personales",
+    "intro": "Cómo utiliza Weasy Rider la información enviada a través del formulario de contacto.",
+    "legal": "Aviso legal",
+    "label": "Privacidad",
+    "notice": "Sus datos se utilizan para responder a su consulta y preparar su pedido. Los campos marcados con un asterisco son obligatorios. Consulte nuestra política de privacidad para conocer los períodos de retención e información sobre sus derechos.",
+    "sections": [
+      [
+        "Responsable del tratamiento",
+        "Monique Petitjean EI, que opera como Weasy Rider, 63 rue Pierre Jouhet, 93600 Aulnay-sous-Bois, Francia. SIRET: 78990595700021. Contacto de datos personales: contact@weasyrider.com."
+      ],
+      [
+        "Información recopilada",
+        "El formulario recopila su perfil individual o comercial, apellido y nombre, dirección de correo electrónico, país, asunto y mensaje. También puede proporcionar su empresa, nombre de usuario del foro Guzzi y número de teléfono. Los campos obligatorios están marcados con un asterisco; el formulario no se puede enviar sin ellos. No incluya información confidencial ni detalles de pago en su mensaje."
+      ],
+      [
+        "Finalidades y bases jurídicas",
+        "Utilizamos la información para responder preguntas, verificar la compatibilidad del kit, preparar pedidos y gestionar las relaciones con los clientes. Las cotizaciones y pedidos se basan en pasos precontractuales o en la ejecución de un contrato. Las consultas y quejas generales se basan en nuestro interés legítimo en responder a los corresponsales y gestionar nuestro negocio. Los registros contables se conservan para cumplir con las obligaciones legales."
+      ],
+      [
+        "Destinatarios",
+        "El personal autorizado de Weasy Rider puede acceder a las consultas. Tally proporciona el formulario como proveedor técnico y afirma que los datos del formulario se almacenan en Europa. La información necesaria para un pedido puede compartirse con los proveedores de pago o entrega seleccionados para cumplirlo. El sitio web está alojado en Sevalla / Kinsta, cuyos detalles aparecen en el aviso legal. Los proveedores de correo electrónico y hosting también pueden procesar información técnica necesaria para prestar sus servicios."
+      ],
+      [
+        "Retención",
+        "Las consultas que no resultan en un pedido se conservan durante no más de tres años después del último intercambio y luego se eliminan de Tally y del correo electrónico, a menos que sean necesarias por una disputa o una obligación legal. Los datos del cliente se conservan durante la relación contractual, seguido del archivo de los registros necesarios durante los períodos legales aplicables. Las facturas y los registros contables justificativos se conservan durante diez años a partir del final del ejercicio financiero correspondiente."
+      ],
+      [
+        "Tus derechos",
+        "Sujeto a las condiciones del RGPD, puede solicitar acceso, rectificación, supresión, restricción o portabilidad cuando corresponda, y oponerse al procesamiento basado en intereses legítimos. Escribe a contact@weasyrider.com o a la dirección postal del negocio. Se podrán solicitar pruebas de identidad cuando existan dudas razonables. Normalmente respondemos dentro de un mes, sujeto a las extensiones permitidas por el GDPR. Puede presentar una reclamación ante la CNIL."
+      ],
+      [
+        "Idiomas y servicios externos",
+        "El sitio almacena su elección de idioma en el almacenamiento local de su navegador. Puede eliminar la preferencia borrando los datos del navegador del sitio. El formulario incrustado lo proporciona Tally; Los enlaces a OneDrive, Moto Guzzi y otros sitios de terceros abren servicios regidos por sus propias políticas de privacidad, enlazadas a continuación."
+      ],
+      [
+        "Proveedores y transferencias internacionales",
+        "Tally afirma que los datos del formulario están alojados en la Unión Europea. Algunos servicios de alojamiento de Kinsta pueden requerir transferencias internacionales. Su acuerdo de procesamiento de datos prevé cláusulas contractuales tipo y adaptaciones aplicables para las transferencias relevantes. Los documentos de los proveedores están vinculados a continuación; Comuníquese con Weasy Rider si tiene preguntas sobre sus datos."
+      ]
+    ]
   }
 }

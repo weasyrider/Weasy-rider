@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="es" title="Contacto" description="¿Tienes alguna pregunta? Nuestro equipo está a tu disposición.">
+  <main><section class="page-intro contact-intro"><h1 class="contact-title">Contacto / Pedidos / Información</h1><p>¿Tienes alguna pregunta? Nuestro equipo está a tu disposición.</p>
+      <p class="order-note">¿Quieres pedir tu kit? Rellena el formulario de contacto. Te responderemos muy pronto.</p>
+      <p class="partner-note">Concesionarios y distribuidores: contactad con nosotros para conocer vuestras condiciones particulares. El formulario también está a vuestra disposición.</p>
+    </section>
+
+    <section class="order-form" aria-label="Formulario de contacto y pedido">
+    <p class="payment-note">Después de enviar el formulario, te responderemos muy pronto y te indicaremos las opciones de pago: PayPal, Wero o transferencia bancaria.</p>
+    <p class="privacy-note">Sus datos se utilizan para responder a su consulta y preparar su pedido. Los campos marcados con un asterisco son obligatorios. Consulte nuestra política de privacidad para conocer los períodos de retención e información sobre sus derechos. <a href="/es/confidentialite/">Privacidad</a>.</p>
+    <iframe id="commande"
+      src="https://tally.so/embed/BEGQkR"
+      title="Contacto Weasy Rider"
+      loading="lazy"
+      style="display: block; width: 100%; height: 700px; border: 0;"
+    ></iframe>
+    </section>
+
+    <div class="page-space"></div>
+  </main>
+</BaseLayout>
+
+<style>
+  .privacy-note { font-size: 14px; line-height: 1.6; margin: 0 0 24px; color: #d5d8da; }
+  .privacy-note a { color: #73e69c; text-underline-offset: 3px; }
+  .payment-note {
+    margin: 0 0 20px;
+    padding: 16px 20px;
+    border-left: 3px solid #73e69c;
+    background: #ffffff08;
+    color: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .page-intro.contact-intro {
+    min-height: 0;
+    padding-bottom: 32px;
+  }
+
+  .page-intro .partner-note {
+    color: #73e69c;
+    font-size: 20px;
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  .page-intro .contact-title {
+    font-size: clamp(32px, 4.4vw, 54px);
+  }
+
+  .order-note {
+    color: #ff5959;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .order-note, .partner-note {
+      animation: order-note-blink 1.5s ease-in-out 10;
+    }
+  }
+
+  @keyframes order-note-blink {
+    50% { opacity: .5; }
+  }
+</style>

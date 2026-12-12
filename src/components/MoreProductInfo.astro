@@ -1,10 +1,11 @@
 ---
-interface Props { lang?: 'fr' | 'it' | 'en' | 'de' }
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
 const {lang = 'fr'} = Astro.props;
 const labels = {
   fr: {text: 'Plus d’infos', label: 'Voir les présentations des modèles et les vidéos plus bas'},
   it: {text: 'Altre info', label: 'Vedi le presentazioni dei modelli e i video più in basso'},
   en: {text: 'More info', label: 'See model presentations and videos further down'},
+  es: {text: "Más información", label: "Vea presentaciones de modelos y videos más abajo"},
   de: {text: 'Mehr Infos', label: 'Modellvorstellungen und Videos weiter unten ansehen'},
 };
 const text = labels[lang];

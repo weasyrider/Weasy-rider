@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="es" title="Quiénes somos" description="Weasy Rider diseña accesorios prácticos para motociclistas.">
+  <main><section class="page-intro"><h1>Quiénes somos</h1><p>Weasy Rider diseña accesorios prácticos para motociclistas.</p><p>Un equipo de dos entusiastas de Moto Guzzi de <a href="https://forum.guzzi-passion.com/" style="color: #ff5959">forum.guzzi-passion.com</a>, junto con colaboradores muy comprometidos.</p><p>Somos asiduos usuarios de la biblia de los aficionados a Moto Guzzi, la reconocida <a href="https://www.guzzitek.org/" style="color: #ff5959">Guzzitek</a>.</p><p style="margin-top: 1.5rem">Un enorme agradecimiento a nuestro concesionario GUZZI colaborador <a href="https://www.motoguzzi.com/fr_FR/dealer-locator/paris/team-urgence-bastille/" class="partner-name" style="color: #ff5959">TEAM URGENCE Bastille</a> por su cálida acogida, su experiencia técnica y por prestarnos motocicletas para probar nuestros prototipos de kits de luces de emergencia.</p></section>
+    <section class="legal-notice" aria-labelledby="legal-notice">
+      <h2 id="legal-notice">Aviso legal</h2>
+      <p><strong>Datos de la empresa / editora del sitio web</strong> · Monique Petitjean EI</p>
+      <p><strong>Domicilio de la empresa</strong> · 63 rue Pierre Jouhet, 93600 Aulnay-sous-Bois</p>
+      <p><strong>Teléfono</strong> · +33 6 83 73 14 56</p>
+      <p><strong>Correo electrónico de contacto</strong> · contact@weasyrider.com</p>
+      <p><strong>SIRET</strong> · 78990595700021</p>
+      <p><strong>Seguro de la empresa</strong> · MAAF, contrato MCE001</p>
+      <p><strong>Nombre comercial</strong> · Weasy Rider</p>
+      <p><strong>Registro Mercantil francés</strong> · 789 905 957 R.C.S. Bobigny</p>
+      <p><strong>Directora de la publicación</strong> · Monique Petitjean</p>
+      <p><strong>IVA</strong> · Régimen francés de exención del IVA: IVA no aplicable, artículo 293 B del Código General Fiscal francés.</p>
+      <p><strong>Proveedor de alojamiento</strong> · Sevalla (Kinsta, Inc.)</p>
+      <address>
+        8605 Santa Monica Blvd #92581<br />
+        West Hollywood, CA 90069, Estados Unidos<br />
+        <a href="tel:+18886102915">+1 (888) 610-2915</a><br />
+        <a href="https://sevalla.com/contact/">Contactar Sevalla</a>
+      </address>
+    </section>
+</main>
+</BaseLayout>
+<style>
+  @keyframes partner-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .2; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .partner-name { animation: partner-blink 1.5s ease-in-out 20; }
+  }
+  .legal-notice {
+    padding: 2rem 7%;
+    line-height: 1.5;
+  }
+  .legal-notice h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.25rem;
+  }
+  .legal-notice p {
+    margin: .35rem 0;
+  }
+  .legal-notice address { font-style: normal; }
+  .legal-notice a { color: inherit; }
+</style>

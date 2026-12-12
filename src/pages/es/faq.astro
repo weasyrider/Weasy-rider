@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+
+const items = [
+  {
+    "question": "¿Por qué Weasy Rider desarrolló un kit específico para las motos Moto Guzzi?",
+    "answer": "Nos parecía incoherente que motos tan bonitas carecieran de un elemento de seguridad que consideramos absolutamente esencial para nuestra seguridad como equipamiento de serie, cuando lo montan otros modelos de la misma marca. Esa observación nos inspiró a desarrollar un kit de luces de emergencia exclusivo para su Moto Guzzi.",
+    "highlight": "absolutamente esencial para nuestra seguridad",
+    "href": null,
+    "linkLabel": null
+  },
+  {
+    "question": "¿Por qué las luces de emergencia son obligatorias en los automóviles pero no en las motocicletas, cuando una motocicleta es mucho más vulnerable que un automóvil, por ejemplo, cuando frena repentinamente? ¡Un misterio!",
+    "answer": "En la Unión Europea, los automóviles y las motocicletas siguen normas de homologación distintas. El Reglamento (UE) 2019/2144, en particular el anexo II, establece el marco para los automóviles. Para las motocicletas, los requisitos de iluminación se establecen en el Anexo IX del Reglamento Delegado (UE) n.º 3/2014 de la Comisión. Según este marco, las luces de emergencia son obligatorias en los automóviles, pero siguen siendo un equipo opcional para las motocicletas L3e.",
+    "href": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32019R2144",
+    "linkLabel": "Leer: Reglamento (UE) 2019/2144 — Anexo II",
+    "additionalLinks": [
+      {
+        "href": "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32014R0003",
+        "label": "Leer: Reglamento Delegado (UE) nº 3/2014 de la Comisión — Anexo IX"
+      }
+    ]
+  },
+  {
+    "question": "¿Cuándo se deben utilizar las luces de emergencia en Francia?",
+    "answer": "En Francia, el artículo R416-18 exige luces de emergencia cuando los conductores se ven obligados temporalmente a circular a una velocidad muy reducida y corren el riesgo de sorprender a otros usuarios de la vía. En una línea de tráfico continua, este requisito se aplica únicamente al último vehículo.",
+    "href": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006842278",
+    "linkLabel": "Leer el artículo R416-18 sobre Légifrance"
+  },
+  {
+    "question": "¿Qué normas se aplican a un vehículo peligrosamente inmovilizado en Francia?",
+    "answer": "El artículo R416-19 exige luces de emergencia y un triángulo de advertencia cuando un vehículo detenido en la calzada representa un peligro. El apartado III exime de esta obligación a los vehículos motorizados de dos ruedas. El apartado II exige un chaleco de alta visibilidad durante una parada de emergencia en las condiciones que especifica.",
+    "href": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030582704",
+    "linkLabel": "Leer artículo R416-19"
+  },
+  {
+    "question": "¿Cuándo se deben utilizar las luces de emergencia en Italia?",
+    "answer": "En Italia, el artículo 153, apartado 7, del Código de circulación exige luces de emergencia cuando la calzada está obstruida, cuando una avería obliga al vehículo a circular especialmente despacio, durante desaceleraciones repentinas o colas de tráfico, y cuando una parada de emergencia supone incluso un peligro temporal para otros usuarios de la vía. También deben usarse al colocar o recuperar un triángulo de advertencia donde sea necesario. Estas reglas se aplican cuando se viaja por Italia.",
+    "href": "https://aci.gov.it/codice-della-strada/art-153/",
+    "linkLabel": "Lea el artículo 153(7) — ACI"
+  },
+  {
+    "question": "¿Cuándo se pueden utilizar las luces de emergencia en Inglaterra?",
+    "answer": "En Inglaterra, la Regla 116 del Código de Carreteras permite que las luces de emergencia, cuando están paradas, adviertan que el vehículo está obstruyendo temporalmente el tráfico. No deben utilizarse mientras se conduce o es remolcado, excepto en una autopista o autovía sujeta al límite de velocidad nacional, para advertir a los conductores que circulan detrás de un peligro u obstáculo por delante. Úselos sólo el tiempo suficiente para que se note la advertencia. Nunca justifican el estacionamiento peligroso o ilegal.",
+    "href": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule116",
+    "linkLabel": "Lea la regla 116 del código de circulación — GOV.UK"
+  },
+  {
+    "question": "¿Cuándo se pueden utilizar las luces de emergencia en Alemania?",
+    "answer": "En Alemania, el artículo 16 del StVO permite luces de emergencia cuando su vehículo pone en peligro a otros o para advertir de un peligro, por ejemplo al acercarse a un atasco o al circular especialmente lento por una autopista u otra vía rápida. Para las motocicletas, tenga en cuenta que el requisito de avería específica del artículo 15, cuando el vehículo no puede reconocerse a tiempo como una obstrucción estacionaria, se refiere a los vehículos de varias vías; no debe presentarse como una obligación idéntica para una motocicleta de dos ruedas.",
+    "href": "https://www.gesetze-im-internet.de/stvo_2013/__16.html",
+    "linkLabel": "Leer el artículo 16 del StVO",
+    "additionalLinks": [
+      {
+        "href": "https://www.gesetze-im-internet.de/stvo_2013/__15.html",
+        "label": "Lea el artículo 15 del StVO"
+      }
+    ]
+  },
+  {
+    "question": "¿Es compatible mi Moto Guzzi?",
+    "answer": "Hay kits disponibles para V100 Mandello y V100 Stelvio. El kit V7 está en desarrollo. Contáctanos para comprobar tu modelo en particular.",
+    "href": "/es/compatibilite/",
+    "linkLabel": "Comprobar compatibilidad"
+  },
+  {
+    "question": "¿Es necesario modificar el cableado?",
+    "answer": "No, exactamente, y este mismo punto nos guió al diseñar nuestros kits: no queríamos en absoluto alterar el sistema eléctrico de tu motocicleta. Los kits V100 Mandello y V100 Stelvio específicos para cada modelo son plug and play y reversibless. La instalación deja intacto el cableado original de la motocicleta.",
+    "href": "/es/installation/",
+    "linkLabel": "Lee las instrucciones"
+  },
+  {
+    "question": "¿Cómo enciendo y apago las luces de emergencia?",
+    "answer": "Opere la señal de giro izquierda o derecha una vez, luego presione rápidamente el botón central de cancelación de la señal de giro. Repita la secuencia para apagar las luces de emergencia.",
+    "href": "/es/",
+    "linkLabel": "Pruebe la demostración en la página de inicio."
+  },
+  {
+    "question": "¿Qué sucede cuando uso una señal de giro?",
+    "answer": "Las luces de emergencia se detienen mientras la señal de giro está en uso y se reanudan automáticamente cuando la cancelas.",
+    "href": null,
+    "linkLabel": null
+  },
+  {
+    "question": "¿Se puede utilizar el WAM (Warning Automatique Moto) en otras marcas?",
+    "answer": "El WAM (Warning Automatique Moto) está disponible para motocicletas sin luces de emergencia. Luego, la instalación requiere modificar el sistema eléctrico y puede implicar agregar un interruptor en el manillar. Contáctanos sobre tu motocicleta.",
+    "href": "/es/contact/#haut-de-page",
+    "linkLabel": "Haznos una pregunta"
+  },
+  {
+    "question": "¿Dónde puedo encontrar manuales y vídeos de instalación?",
+    "answer": "La sección de Instalación contiene manuales en PDF, vídeos y sus códigos QR para guiarle en la instalación del kit.",
+    "href": "/es/installation/",
+    "linkLabel": "Abrir manuales y vídeos."
+  },
+  {
+    "question": "¿Cuánto cuesta el kit?",
+    "answer": "El kit completo para el V100 Mandello o el V100 Stelvio, incluido el indicador de luz de emergencia, se vende por 95 €, más gastos de envío. Consulte nuestra página de productos para obtener más detalles.",
+    "href": "/es/produits/",
+    "linkLabel": "Ver los kits"
+  },
+  {
+    "question": "¿Cómo solicito mi kit?",
+    "answer": "Rellena el formulario de contacto y cuéntanos tu modelo de moto. Nos comunicaremos con usted en breve para finalizar su pedido.",
+    "href": "/es/contact/#haut-de-page",
+    "linkLabel": "Haz tu pedido o contáctanos"
+  }
+];
+---
+<BaseLayout lang="es" title="FAQ" description="Respuestas a preguntas frecuentes sobre nuestros productos.">
+  <main>
+    <section class="page-intro faq-intro">
+      <h1>FAQ</h1>
+      <p>Respuestas a preguntas frecuentes sobre nuestros productos.</p>
+    </section>
+    <FaqList items={items} />
+  </main>
+</BaseLayout>
+
+<style>
+  .page-intro.faq-intro {
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+</style>
