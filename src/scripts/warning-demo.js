@@ -20,7 +20,7 @@ export function initializeWarningDemo(messages) {
       const hazards = warning && !direction;
       lamp.classList.toggle('is-demo-lit', hazards && lit);
       for (const side of ['left', 'right']) {
-        arrows[side].classList.toggle('is-lit', lit && (hazards || direction === side));
+        arrows[side].classList.toggle('is-lit', lit && direction === side);
       }
     }
 
