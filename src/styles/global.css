@@ -144,6 +144,17 @@
 .warning-controls button:active { background: #45484d; }
 .product-promo-photo .warning-help { margin: 8px 0 0; }
 .warning-image { position: relative; }
+.dashboard-power-off {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.is-ignition-off .dashboard-power-off { display: block; }
+.is-ignition-off .dashboard-indicator { visibility: hidden; }
 .warning-ignition {
   display: flex;
   flex-wrap: wrap;

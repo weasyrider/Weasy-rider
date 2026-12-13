@@ -43,6 +43,7 @@ export function initializeWarningDemo(messages) {
       ignitionButton.setAttribute('aria-pressed', String(ignition));
       ignitionButton.textContent = ignition ? messages.removeKey : messages.insertKey;
       ignitionStatus.textContent = ignition ? messages.ignitionOn : messages.ignitionOff;
+      demo.classList.toggle('is-ignition-off', !ignition);
     }
 
     ignitionButton.addEventListener('click', () => {
