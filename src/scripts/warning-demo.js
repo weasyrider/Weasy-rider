@@ -74,11 +74,14 @@ export function initializeWarningDemo(messages) {
       // perspective and changing visible width suggest the flat head turning.
       const onPosition = 'perspective(180px) translateY(0) rotateZ(25deg) rotateY(55deg)';
       const offPosition = 'perspective(180px) translateY(0) rotateZ(-40deg) rotateY(-15deg)';
-      const liftedPosition = 'perspective(180px) translateY(-110%) rotateZ(-40deg) rotateY(-15deg)';
+      // Approach from the rider's foreground along the barrel's axis rather
+      // than dropping vertically from above. Keep the key's angle fixed until seated.
+      const liftedPosition = 'perspective(180px) translate(8%, 38%) scale(1.22) rotateZ(-40deg) rotateY(-15deg)';
       const frames = inserting ? [
         { transform: liftedPosition, opacity: 0, offset: 0 },
-        { transform: offPosition, opacity: 1, offset: .45 },
-        { transform: offPosition, opacity: 1, offset: .52 },
+        { transform: liftedPosition, opacity: 1, offset: .12 },
+        { transform: offPosition, opacity: 1, offset: .5 },
+        { transform: offPosition, opacity: 1, offset: .6 },
         { transform: onPosition, opacity: 1, offset: 1 },
       ] : [
         { transform: onPosition, opacity: 1, offset: 0 },
@@ -86,9 +89,9 @@ export function initializeWarningDemo(messages) {
         { transform: offPosition, opacity: 1, offset: .55 },
         { transform: liftedPosition, opacity: 0, offset: 1 },
       ];
-      const animation = keyImage.animate(frames, { duration: 1400, easing: 'ease-in-out', fill: 'forwards' });
+      const animation = keyImage.animate(frames, { duration: 1700, easing: 'ease-in-out', fill: 'forwards' });
       // The display switches off after turning the key, before pulling it out.
-      const switchTimer = !inserting ? window.setTimeout(setIgnition, 675) : 0;
+      const switchTimer = !inserting ? window.setTimeout(setIgnition, 820) : 0;
       try { await animation.finished; } finally {
         window.clearTimeout(switchTimer);
         setIgnition();
