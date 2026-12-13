@@ -197,6 +197,13 @@
   text-align: center;
 }
 .warning-operation-first { color: #62ff9c; }
+.warning-humor-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  font-style: italic;
+  text-align: center;
+}
 .warning-ignition button {
   background: #bd1028;
   color: #fff;
