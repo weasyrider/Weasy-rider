@@ -175,6 +175,12 @@
   font-size: 13px;
   text-align: center;
 }
+.warning-operation-note {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
 .warning-ignition button {
   background: #bd1028;
   color: #fff;
