@@ -4,6 +4,7 @@ interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
 const {lang = 'fr'} = Astro.props;
 const content = {
   fr: {
+    disclaimer: 'Image non contractuelle.',
     title: 'Nos clients sont contents',
     intro: 'Le plaisir d’équiper sa Moto Guzzi avec Weasy Rider.',
     alt: 'Visuel d’illustration : un motard souriant découvre son kit Weasy Rider dans un atelier, près d’une V100 Mandello et d’une Stelvio, avec les clignotants allumés.',
@@ -11,6 +12,7 @@ const content = {
     scaleNote: 'Le faisceau et le WAM apparaissent nettement plus gros sur cette illustration qu’en réalité. La photo ne permet pas de juger de leurs dimensions réelles.',
   },
   it: {
+    disclaimer: 'Immagine non contrattuale.',
     title: 'I nostri clienti sono felici',
     intro: 'Il piacere di equipaggiare la propria Moto Guzzi con Weasy Rider.',
     alt: 'Immagine illustrativa: un motociclista sorridente scopre il kit Weasy Rider in officina, accanto a una V100 Mandello e a una Stelvio con le frecce accese.',
@@ -18,6 +20,7 @@ const content = {
     scaleNote: 'Il cablaggio e il WAM appaiono molto più grandi in questa illustrazione rispetto alla realtà. La foto non consente di valutarne le dimensioni reali.',
   },
   en: {
+    disclaimer: 'Image for illustration purposes only.',
     title: 'Our customers are happy',
     intro: 'The pleasure of equipping your Moto Guzzi with Weasy Rider.',
     alt: 'Illustrative image: a smiling rider discovers his Weasy Rider kit in a workshop beside a V100 Mandello and a Stelvio with their indicators illuminated.',
@@ -25,6 +28,7 @@ const content = {
     scaleNote: 'The wiring harness and WAM appear considerably larger in this illustration than they are in real life. The photo does not show their actual scale.',
   },
   es: {
+    disclaimer: 'Imagen no contractual.',
     title: "Nuestros clientes están contentos",
     intro: "El placer de equipar tu Moto Guzzi con Weasy Rider.",
     alt: "Imagen ilustrativa: un motorista sonriente descubre su kit Weasy Rider en un taller junto a una V100 Mandello y una Stelvio con los intermitentes iluminados.",
@@ -32,6 +36,7 @@ const content = {
     scaleNote: "El cableado y el WAM parecen considerablemente más grandes en esta ilustración que en la vida real. La foto no muestra su escala real.",
   },
   de: {
+    disclaimer: 'Abbildung unverbindlich.',
     title: 'Unsere Kunden sind zufrieden',
     intro: 'Die Freude, seine Moto Guzzi mit Weasy Rider auszustatten.',
     alt: 'Illustration: Ein lächelnder Motorradfahrer entdeckt sein Weasy Rider Kit in einer Werkstatt neben einer V100 Mandello und einer Stelvio mit eingeschalteten Blinkern.',
@@ -49,7 +54,7 @@ const text = content[lang];
       <p class="customers-intro">{text.intro}</p>
       <figure>
         <img src="/images/weasy-rider-motard-thierry-net.webp" width="1536" height="1024" alt={text.alt} fetchpriority="high" />
-        <figcaption><span class="scale-note">{text.scaleNote}</span><span>{text.caption}</span></figcaption>
+        <figcaption><span class="scale-note">{text.scaleNote}</span><span>{text.disclaimer} {text.caption}</span></figcaption>
       </figure>
     </div>
   </main>
