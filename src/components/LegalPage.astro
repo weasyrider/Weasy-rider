@@ -8,11 +8,11 @@ const {lang,title,intro,sections}=Astro.props;
     <h1>{title}</h1><p class="intro">{intro}</p>
     {sections.map(([heading,text])=><section><h2>{heading}</h2><p>{text}</p></section>)}
     <ul class="references">
-      <li><a href="https://tally.so/help/privacy-policy">{lang === 'es' ? "Tally — Política de privacidad" : "Tally \u2014 Privacy policy"}</a></li>
-      <li><a href="https://tally.so/help/gdpr">{lang === 'es' ? "Tally — RGPD" : "Tally \u2014 GDPR"}</a></li>
-      <li><a href="https://tally.so/help/cookie-policy">{lang === 'es' ? "Tally — Política de cookies" : "Tally \u2014 Cookie policy"}</a></li>
-      <li><a href="https://kinsta.com/legal/data-processing-addendum/">{lang === 'es' ? "Kinsta — Acuerdo de tratamiento de datos" : "Kinsta \u2014 Data processing addendum"}</a></li>
-      <li><a href="https://kinsta.com/legal/privacy-policy/">{lang === 'es' ? "Kinsta — Política de privacidad" : "Kinsta \u2014 Privacy policy"}</a></li>
+      <li><a href="https://tally.so/help/privacy-policy">{lang === 'nl' ? "Tally — Privacybeleid" : lang === 'es' ? "Tally — Política de privacidad" : "Tally \u2014 Privacy policy"}</a></li>
+      <li><a href="https://tally.so/help/gdpr">{lang === 'nl' ? "Tally — AVG" : lang === 'es' ? "Tally — RGPD" : "Tally \u2014 GDPR"}</a></li>
+      <li><a href="https://tally.so/help/cookie-policy">{lang === 'nl' ? "Tally — Cookiebeleid" : lang === 'es' ? "Tally — Política de cookies" : "Tally \u2014 Cookie policy"}</a></li>
+      <li><a href="https://kinsta.com/legal/data-processing-addendum/">{lang === 'nl' ? "Kinsta — Verwerkersovereenkomst" : lang === 'es' ? "Kinsta — Acuerdo de tratamiento de datos" : "Kinsta \u2014 Data processing addendum"}</a></li>
+      <li><a href="https://kinsta.com/legal/privacy-policy/">{lang === 'nl' ? "Kinsta — Privacybeleid" : lang === 'es' ? "Kinsta — Política de privacidad" : "Kinsta \u2014 Privacy policy"}</a></li>
       <li><a href="https://www.cnil.fr/fr/adresser-une-plainte">CNIL</a></li>
     </ul>
   </main>

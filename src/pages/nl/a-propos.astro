@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="nl" title="Over ons" description="Weasy Rider ontwerpt praktische accessoires voor motorrijders.">
+  <main><section class="page-intro"><h1>Over ons</h1><p>Weasy Rider ontwerpt praktische accessoires voor motorrijders.</p><p>Een team van twee Moto Guzzi-liefhebbers uit <a href="https://forum.guzzi-passion.com/" style="color: #ff5959">forum.guzzi-passion.com</a> en toegewijde partners.</p><p>Wij zijn regelmatige gebruikers van de bijbel van de Moto Guzzi-liefhebber, de bekende <a href="https://www.guzzitek.org/" style="color: #ff5959">Guzzitek</a>.</p><p style="margin-top: 1.5rem">Hartelijk dank aan onze GUZZI-dealerpartner <a href="https://www.motoguzzi.com/fr_FR/dealer-locator/paris/team-urgence-bastille/" class="partner-name" style="color: #ff5959">TEAM URGENCE Bastille</a> voor hun warme welkom, hun technische expertise en voor het lenen van motorfietsen om onze prototypes van de alarmlichtenset te testen.</p></section>
+    <section class="legal-notice" aria-labelledby="legal-notice">
+      <h2 id="legal-notice">Juridische vermeldingen</h2>
+      <p><strong>Bedrijfsgegevens / website-uitgever</strong> · Monique Petitjean EI</p>
+      <p><strong>Zakelijk adres</strong> · 63 rue Pierre Jouhet, 93600 Aulnay-sous-Bois</p>
+      <p><strong>Telefoon</strong> · +33 6 83 73 14 56</p>
+      <p><strong>E-mailadres voor contact</strong> · contact@weasyrider.com</p>
+      <p><strong>SIRET</strong> · 78990595700021</p>
+      <p><strong>Zakelijke verzekeringen</strong> · MAAF, polis MCE001</p>
+      <p><strong>Handelsnaam</strong> · Weasy Rider</p>
+      <p><strong>Frans handelsregister</strong> · 789 905 957 R.C.S. Bobigny</p>
+      <p><strong>Verantwoordelijke voor de publicatie</strong> · Monique Petitjean</p>
+      <p><strong>BTW</strong> · Franse btw-vrijstellingsregeling — BTW niet van toepassing, artikel 293 B van de Franse algemene belastingwet.</p>
+      <p><strong>Hostingprovider</strong> · Sevalla (Kinsta, Inc.)</p>
+      <address>
+        8605 Santa Monica Blvd #92581<br />
+        West Hollywood, CA 90069, Verenigde Staten<br />
+        <a href="tel:+18886102915">+1 (888) 610-2915</a><br />
+        <a href="https://sevalla.com/contact/">Neem contact op met Sevalla</a>
+      </address>
+    </section>
+</main>
+</BaseLayout>
+<style>
+  @keyframes partner-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .2; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .partner-name { animation: partner-blink 1.5s ease-in-out 20; }
+  }
+  .legal-notice {
+    padding: 2rem 7%;
+    line-height: 1.5;
+  }
+  .legal-notice h2 {
+    margin: 0 0 .75rem;
+    font-size: 1.25rem;
+  }
+  .legal-notice p {
+    margin: .35rem 0;
+  }
+  .legal-notice address { font-style: normal; }
+  .legal-notice a { color: inherit; }
+</style>

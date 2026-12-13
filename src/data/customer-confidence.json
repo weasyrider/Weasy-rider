@@ -153,5 +153,36 @@
     "reviewBody": "Bastan unas palabras. Y si quieres, ¡también será bienvenida una foto de tu moto equipada!",
     "share": "Compartir mi experiencia",
     "permission": "Te pediremos permiso antes de publicar cualquier contenido en el sitio."
+  },
+  "nl": {
+    "title": "Jouw Moto Guzzi. De originele bedrading blijft intact.",
+    "photo": "De Weasy Rider-kit · Echte productfoto",
+    "points": [
+      [
+        "Zonder aanpassing van het elektrische systeem",
+        "Een specifieke plug-and-play-kabelboom: de originele aansluitingen van je motor blijven behouden."
+      ],
+      [
+        "Een reversibele installatie",
+        "Je kunt de kit verwijderen om de originele configuratie te herstellen."
+      ],
+      [
+        "Ondersteuning bij de installatie",
+        "Handleidingen en video’s staan voor je klaar. Een vraag? Neem contact met ons op, we helpen je graag."
+      ]
+    ],
+    "order": "Mijn kit bestellen",
+    "shipping": "De verzendmogelijkheden, verzendkosten en levertijd ontvang je per e-mail voordat je bestelt.",
+    "eyebrow": "Onder Guzzisti telt jouw ervaring",
+    "reviewTitle": "Heb je je kit geïnstalleerd? Vertel het ons.",
+    "reviewIntro": "Jouw ervaring kan een andere motorrijder helpen bij het kiezen van een kit en het voorbereiden van de installatie.",
+    "prompts": [
+      "Jouw motormodel",
+      "Jouw installatie",
+      "Jouw eerlijke mening"
+    ],
+    "reviewBody": "Een paar woorden zijn voldoende. En als je wilt, is een foto van je uitgeruste motor ook welkom!",
+    "share": "Mijn ervaring delen",
+    "permission": "We vragen je toestemming voordat we iets op de website publiceren."
   }
 }

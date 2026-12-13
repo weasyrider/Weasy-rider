@@ -1,7 +1,7 @@
 ---
-interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' | 'nl' }
 const { lang = 'fr' } = Astro.props;
-const labels = {
+const labels = { nl: 'Bekijk de video’s',
   fr: 'Voir les vidéos', it: 'Guarda i video', en: 'Watch the videos',
   de: 'Videos ansehen', es: 'Ver los vídeos',
 };

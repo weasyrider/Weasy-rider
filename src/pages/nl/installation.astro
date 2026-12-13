@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const resources = [
+  {
+    "label": "Installatievideo voor V100 / V100S (Nederlands ondertiteld)",
+    "href": "/videos/installation-v100s-nl-sub.mp4",
+    "image": "/installation/qr/video-v100-v100s-nl.png"
+  },
+  {
+    "label": "Installatievideo voor V100 Stelvio (Nederlands ondertiteld)",
+    "href": "/videos/installation-stelvio-nl-sub.mp4",
+    "image": "/installation/qr/video-stelvio-nl.png"
+  },
+  {
+    "label": "Installatiehandleiding voor V100 / V100S (PDF, Nederlands, versie 4)",
+    "href": "/NoticeMontageKIT_WR_V100S_NL.pdf?v=4",
+    "image": "/installation/qr/notice-v100-v100s-nl-v4.png"
+  },
+  {
+    "label": "Hoe WR / WAM werkt (Nederlandse stem)",
+    "href": "/videos/warning-nl-private.mp4",
+    "image": "/installation/qr/video-wr-wam-nl.png"
+  },
+  {
+    "label": "Installatiehandleiding voor V100 Stelvio (PDF, Nederlands, versie 2)",
+    "href": "/NoticeMontageKIT_WR_V100Stelvio_NL.pdf?v=2",
+    "image": "/installation/qr/notice-stelvio-nl-v2.png"
+  }
+];
+---
+<BaseLayout lang="nl" title="Installatie" description="Vind instructies en tips voor het installeren van uw kit.">
+  <main><section class="page-intro"><h1>Installatie</h1><p>Vind instructies en tips voor het installeren van uw kit.</p><p><a href="/ManuelCompactWR_V100_NL.pdf">Open de V100 snelle installatiehandleiding in het Nederlands (PDF)</a></p><p><a href="/ManuelCompactWR_V100Stelvio_NL.pdf">Open de V100 Stelvio compact handleiding in het Nederlands (PDF)</a></p></section>
+    <section class="installation-video" aria-labelledby="installation-video-title">
+      <h2 id="installation-video-title">V100 / V100S installatie — Nederlandse ondertiteling</h2>
+      <video controls playsinline preload="metadata" width="854" height="480">
+        <source src="/videos/installation-v100s-nl-sub.mp4" type="video/mp4" />
+      </video>
+    </section>
+    <section class="installation-resources" aria-labelledby="installation-resources">
+      <h2 id="installation-resources">Installatievideo's en handleidingen</h2>
+      <ul>
+        {resources.map(({ label, href, image }) => (
+          <li>
+            <a href={href}>
+              <img src={image} alt="" width="180" loading="lazy" />
+              <span>{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <div class="page-space"></div></main>
+</BaseLayout>
+
+
+<style>
+  .installation-video { max-width: 72rem; margin: 0 auto; padding: 2rem 1rem; }
+  .installation-video video { display: block; width: 100%; max-width: 854px; height: auto; background: #000; }
+  main a, main a:visited {
+    color: #ff5959;
+  }
+
+  .installation-resources {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+  a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+    padding: 1rem;
+    border: 1px solid currentColor;
+    border-radius: .5rem;
+    text-align: center;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    background: white;
+    padding: .25rem;
+  }
+</style>

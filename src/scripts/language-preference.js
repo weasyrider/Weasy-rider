@@ -1,5 +1,5 @@
 (() => {
-  const supported = ['fr', 'en', 'it', 'de', 'es'];
+  const supported = ['fr', 'en', 'it', 'de', 'es', 'nl'];
   const storageKey = 'weasy-rider-language';
   const remember = (language) => {
     try { localStorage.setItem(storageKey, language); } catch {}
@@ -13,7 +13,7 @@
   });
 
   const url = new URL(location.href);
-  const explicitLocale = url.pathname.match(/^\/(en|it|de|es)(?:\/|$)/)?.[1];
+  const explicitLocale = url.pathname.match(/^\/(en|it|de|es|nl)(?:\/|$)/)?.[1];
   if (explicitLocale) {
     remember(explicitLocale);
     return;

@@ -1,15 +1,16 @@
 ---
-interface Props { model: string; lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
+interface Props { model: string; lang?: 'fr' | 'it' | 'en' | 'de' | 'es' | 'nl' }
 const { model, lang = 'fr' } = Astro.props;
 const translations = {
   fr: { message: 'Photo du kit détaillé, très prochainement.', close: 'Fermer', gallery: 'Photos du kit', labels: ['Kit complet', 'Faisceau Weasy Rider', 'Module WAM', 'Voyant et connecteur', 'Connecteurs', 'Voyant warning'] },
   it: { message: 'Foto dettagliata del kit, molto presto.', close: 'Chiudi', gallery: 'Foto del kit', labels: ['Kit completo', 'Cablaggio Weasy Rider', 'Modulo WAM', 'Spia e connettore', 'Connettori', 'Spia delle quattro frecce'] },
+  nl: {"message": "Gedetailleerde foto van de kit, binnenkort beschikbaar.", "close": "Sluiten", "gallery": "Foto’s van de kit", "labels": ["Complete kit", "Weasy Rider-kabelboom", "WAM-module", "Controlelampje en connector", "Connectoren", "Alarmlicht-controlelampje"]},
   en: { message: 'Detailed photo of the kit, coming very soon.', close: 'Close', gallery: 'Kit photos', labels: ['Complete kit', 'Weasy Rider wiring harness', 'WAM module', 'Indicator and connector', 'Connectors', 'Hazard warning indicator'] },
   es: {"message": "Foto detallada del kit, muy pronto.", "close": "Cerrar", "gallery": "Fotos del kit", "labels": ["Kit completo", "Cableado Weasy Rider", "Módulo WAM", "Testigo y conector", "Conectores", "Testigo de luces de emergencia"]},
   de: { message: 'Detailliertes Foto des Kits folgt in allernächster Zeit.', close: 'Schließen', gallery: 'Fotos des Kits', labels: ['Komplettes Kit', 'Weasy Rider Kabelbaum', 'WAM-Modul', 'Kontrollleuchte und Stecker', 'Steckverbinder', 'Warnblink-Kontrollleuchte'] },
 };
 const text = translations[lang];
-const viewKit = { fr: 'Voir le kit', it: 'Vedi il kit', en: 'View the kit', de: 'Kit ansehen', es: 'Ver el kit' }[lang];
+const viewKit = { nl: 'Bekijk de kit', fr: 'Voir le kit', it: 'Vedi il kit', en: 'View the kit', de: 'Kit ansehen', es: 'Ver el kit' }[lang];
 const hasPhotos = model !== 'V7';
 const photos = ['kit-complet', 'faisceau', 'wam', 'voyant-connecteur', 'connecteurs', 'voyant'];
 const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`;

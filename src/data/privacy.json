@@ -203,5 +203,46 @@
         "Tally afirma que los datos del formulario están alojados en la Unión Europea. Algunos servicios de alojamiento de Kinsta pueden requerir transferencias internacionales. Su acuerdo de procesamiento de datos prevé cláusulas contractuales tipo y adaptaciones aplicables para las transferencias relevantes. Los documentos de los proveedores están vinculados a continuación; Comuníquese con Weasy Rider si tiene preguntas sobre sus datos."
       ]
     ]
+  },
+  "nl": {
+    "title": "Privacy en persoonlijke gegevens",
+    "intro": "Hoe Weasy Rider informatie gebruikt die via het contactformulier is ingediend.",
+    "legal": "Juridische vermeldingen",
+    "label": "Privacy",
+    "notice": "Uw gegevens worden gebruikt om uw vraag te beantwoorden en uw bestelling klaar te maken. Velden gemarkeerd met een asterisk zijn verplicht. Zie ons privacybeleid voor bewaartermijnen en informatie over uw rechten.",
+    "sections": [
+      [
+        "Gegevensbeheerder",
+        "Monique Petitjean EI, handelend onder de naam Weasy Rider, 63 rue Pierre Jouhet, 93600 Aulnay-sous-Bois, Frankrijk. SIRET: 78990595700021. Contactpersoon persoonlijke gegevens: contact@weasyrider.com."
+      ],
+      [
+        "Verzamelde informatie",
+        "Het formulier verzamelt uw individuele of zakelijke profiel, achternaam en voornaam, e-mailadres, land, onderwerp en bericht. U kunt ook uw bedrijf, de gebruikersnaam en het telefoonnummer van het Guzzi-forum opgeven. Verplichte velden zijn gemarkeerd met een asterisk; Zonder deze kan het formulier niet worden ingediend. Vermeld geen gevoelige informatie of betalingsgegevens in uw bericht."
+      ],
+      [
+        "Doeleinden en wettelijke grondslagen",
+        "We gebruiken de informatie om vragen te beantwoorden, de compatibiliteit van kits te controleren, bestellingen voor te bereiden en klantrelaties te beheren. Offertes en bestellingen zijn gebaseerd op precontractuele stappen of uitvoering van een contract. Algemene vragen en klachten zijn gebaseerd op ons legitieme belang bij het reageren op correspondenten en het beheren van ons bedrijf. Boekhoudkundige gegevens worden bewaard om aan wettelijke verplichtingen te voldoen."
+      ],
+      [
+        "Ontvangers",
+        "Geautoriseerd Weasy Rider-personeel heeft toegang tot vragen. Tally levert het formulier als technische aanbieder en geeft aan dat formuliergegevens in Europa worden opgeslagen. Informatie die nodig is voor een bestelling kan worden gedeeld met de betalings- of bezorgaanbieders die zijn geselecteerd om deze uit te voeren. De website wordt gehost door Sevalla / Kinsta, waarvan de gegevens in de juridische kennisgeving staan. E-mail- en hostingproviders kunnen ook technische informatie verwerken die nodig is om hun diensten te leveren."
+      ],
+      [
+        "Behoud",
+        "Aanvragen die niet tot een bestelling leiden, worden maximaal drie jaar na de laatste uitwisseling bewaard en vervolgens uit Tally en e-mail verwijderd, tenzij dit nodig is voor een geschil of een wettelijke verplichting. Klantgegevens worden bewaard tijdens de contractuele relatie, gevolgd door het archiveren van de noodzakelijke gegevens gedurende de toepasselijke wettelijke termijnen. Facturen en ondersteunende boekhoudkundige gegevens worden tien jaar na het einde van het betreffende boekjaar bewaard."
+      ],
+      [
+        "Jouw rechten",
+        "Afhankelijk van de AVG-voorwaarden kunt u indien van toepassing verzoeken om toegang, rectificatie, verwijdering, beperking of portabiliteit, en bezwaar maken tegen verwerking op basis van legitieme belangen. Schrijf naar contact@weasyrider.com of het zakelijke postadres. Indien er redelijke twijfel bestaat, kan om identiteitsbewijs worden gevraagd. Normaal gesproken reageren we binnen een maand, behoudens verlengingen toegestaan ​​door de AVG. U kunt een klacht indienen bij de CNIL."
+      ],
+      [
+        "Taal en externe diensten",
+        "De site slaat uw taalkeuze op in de lokale opslag van uw browser. U kunt de voorkeur verwijderen door de browsergegevens van de site te wissen. Het ingebedde formulier wordt geleverd door Tally; links naar OneDrive, Moto Guzzi en andere sites van derden openen services die vallen onder hun eigen privacybeleid, hieronder gelinkt."
+      ],
+      [
+        "Aanbieders en internationale overboekingen",
+        "Tally stelt dat formuliergegevens worden gehost in de Europese Unie. Sommige hostingdiensten van Kinsta vereisen mogelijk internationale overdrachten. De gegevensverwerkingsovereenkomst voorziet in standaardcontractbepalingen en toepasselijke aanpassingen voor relevante overdrachten. De documenten van de aanbieders zijn hieronder gelinkt; Neem contact op met Weasy Rider met vragen over uw gegevens."
+      ]
+    ]
   }
 }

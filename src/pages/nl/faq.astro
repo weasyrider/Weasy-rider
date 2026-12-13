@@ -1,0 +1,126 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FaqList from '../../components/FaqList.astro';
+
+const items = [
+  {
+    "question": "Waarom heeft Weasy Rider een kit speciaal ontwikkeld voor Moto Guzzi-motorfietsen?",
+    "answer": "Wij vonden het niet logisch dat zulke mooie motoren niet standaard beschikken over een veiligheidsvoorziening die wij absoluut onmisbaar vinden voor onze veiligheid, terwijl andere modellen van hetzelfde merk die wel hebben. Daarom ontwikkelden wij een specifieke alarmlichtenkit voor jouw Moto Guzzi.",
+    "highlight": "absoluut onmisbaar vinden voor onze veiligheid",
+    "href": null,
+    "linkLabel": null
+  },
+  {
+    "question": "Waarom zijn alarmlichten verplicht op auto's, maar niet op motorfietsen, als een motorfiets veel kwetsbaarder is dan een auto, bijvoorbeeld bij plotseling stoppen? Een mysterie!",
+    "answer": "In de Europese Unie volgen auto's en motorfietsen afzonderlijke typegoedkeuringsregels. Verordening (EU) 2019/2144, en met name bijlage II, stelt het kader voor auto's vast. Voor motorfietsen zijn de verlichtingseisen vastgelegd in Gedelegeerde Verordening (EU) nr. 3/2014 van de Commissie, bijlage IX. In dit kader zijn alarmlichten verplicht op auto's, maar blijven ze een optionele uitrusting voor L3e-motorfietsen.",
+    "href": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32019R2144",
+    "linkLabel": "Lees: Verordening (EU) 2019/2144 — Bijlage II",
+    "additionalLinks": [
+      {
+        "href": "https://eur-lex.europa.eu/legal-content/NL/TXT/?uri=CELEX:32014R0003",
+        "label": "Lees: Gedelegeerde Verordening (EU) nr. 3/2014 van de Commissie — Bijlage IX"
+      }
+    ]
+  },
+  {
+    "question": "Wanneer moeten in Frankrijk alarmlichten worden gebruikt?",
+    "answer": "In Frankrijk vereist artikel R416-18 alarmlichten wanneer bestuurders tijdelijk met een sterk lagere snelheid moeten rijden en het risico lopen andere weggebruikers te verrassen. In een ononderbroken verkeerslijn geldt deze eis alleen voor het laatste voertuig.",
+    "href": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006842278",
+    "linkLabel": "Lees artikel R416-18 over Légifrance"
+  },
+  {
+    "question": "Welke regels zijn van toepassing op een gevaarlijk geïmmobiliseerd voertuig in Frankrijk?",
+    "answer": "Artikel R416-19 vereist alarmlichten en een gevarendriehoek wanneer een voertuig dat op de rijbaan stilstaat een gevaar vormt. Paragraaf III stelt gemotoriseerde tweewielers van deze eis vrij. Paragraaf II vereist een hoge zichtbaarheidsvest tijdens een noodstop onder de daarin gestelde voorwaarden.",
+    "href": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000030582704",
+    "linkLabel": "Lees artikel R416-19"
+  },
+  {
+    "question": "Wanneer moeten alarmlichten worden gebruikt in Italië?",
+    "answer": "In Italië vereist artikel 153, lid 7, van de Wegcode alarmlichten wanneer de rijbaan geblokkeerd is, wanneer een pechgeval het voertuig dwingt bijzonder langzaam te rijden, tijdens plotselinge vertragingen of files, en wanneer een noodstop zelfs maar tijdelijk gevaar voor andere weggebruikers oplevert. Ze moeten ook worden gebruikt bij het plaatsen of ophalen van een gevarendriehoek waar dat vereist is. Deze regels zijn van toepassing als u in Italië reist.",
+    "href": "https://aci.gov.it/codice-della-strada/art-153/",
+    "linkLabel": "Lees artikel 153, lid 7 — ACI"
+  },
+  {
+    "question": "Wanneer mogen in Engeland alarmlichten worden gebruikt?",
+    "answer": "In Engeland staat Highway Code Rule 116 toe dat alarmlichten bij stilstand waarschuwen dat het voertuig het verkeer tijdelijk hindert. Ze mogen niet worden gebruikt tijdens het rijden of worden gesleept, behalve op een snelweg of een vierbaansweg waarop de nationale snelheidslimiet van toepassing is, om bestuurders achterop te waarschuwen voor een gevaar of obstakel verderop. Gebruik ze alleen lang genoeg om de waarschuwing te laten opmerken. Ze rechtvaardigen nooit gevaarlijk of illegaal parkeren.",
+    "href": "https://www.gov.uk/guidance/the-highway-code/general-rules-techniques-and-advice-for-all-drivers-and-riders-103-to-158#rule116",
+    "linkLabel": "Lees Wegcoderegel 116 – GOV.UK"
+  },
+  {
+    "question": "Wanneer mogen in Duitsland alarmlichten worden gebruikt?",
+    "answer": "In Duitsland staat sectie 16 van de StVO alarmlichten toe wanneer uw voertuig anderen in gevaar brengt of om te waarschuwen voor een gevaar, bijvoorbeeld bij het naderen van een file of wanneer u bijzonder langzaam rijdt op een snelweg of een andere snel rijdende weg. Let bij motorfietsen op dat de specifieke uitvalplicht uit artikel 15, waarbij het voertuig niet tijdig als stilstaand obstakel kan worden herkend, betrekking heeft op meersporige voertuigen; het mag niet worden gepresenteerd als een identieke verplichting voor een tweewielige motorfiets.",
+    "href": "https://www.gesetze-im-internet.de/stvo_2013/__16.html",
+    "linkLabel": "Lees paragraaf 16 van de StVO",
+    "additionalLinks": [
+      {
+        "href": "https://www.gesetze-im-internet.de/stvo_2013/__15.html",
+        "label": "Lees paragraaf 15 van de StVO"
+      }
+    ]
+  },
+  {
+    "question": "Is mijn Moto Guzzi compatibel?",
+    "answer": "Er zijn kits beschikbaar voor de V100 Mandello en V100 Stelvio. De V7-kit is in ontwikkeling. Neem contact met ons op om uw specifieke model te controleren.",
+    "href": "/nl/compatibilite/",
+    "linkLabel": "Controleer de compatibiliteit"
+  },
+  {
+    "question": "Moet de bedrading aangepast worden?",
+    "answer": "Nee, precies, en juist dit punt was de leidraad bij het ontwerpen van onze kits: we wilden absoluut niet knoeien met het elektrische systeem van je motorfiets. De modelspecifieke V100 Mandello- en V100 Stelvio-kits zijn plug-and-play en reversibel. Bij installatie blijft de originele bedrading van de motorfiets intact.",
+    "href": "/nl/installation/",
+    "linkLabel": "Lees de instructies"
+  },
+  {
+    "question": "Hoe schakel ik de alarmlichten in en uit?",
+    "answer": "Bedien de linker- of rechterrichtingaanwijzer één keer en druk vervolgens snel op de centrale annuleerknop van de richtingaanwijzer. Herhaal de reeks om de alarmlichten uit te schakelen.",
+    "href": "/nl/",
+    "linkLabel": "Probeer de demo op de startpagina"
+  },
+  {
+    "question": "Wat gebeurt er als ik een richtingaanwijzer gebruik?",
+    "answer": "De alarmlichten pauzeren terwijl de richtingaanwijzer in gebruik is en worden automatisch hervat wanneer u deze annuleert.",
+    "href": null,
+    "linkLabel": null
+  },
+  {
+    "question": "Kan de WAM (Warning Automatique Moto) op andere merken worden gebruikt?",
+    "answer": "De WAM (Warning Automatique Moto) is beschikbaar voor motorfietsen zonder alarmlichten. De installatie vereist dan een aanpassing van het elektrische systeem en kan gepaard gaan met het toevoegen van een stuurschakelaar. Neem contact met ons op over uw motorfiets.",
+    "href": "/nl/contact/#haut-de-page",
+    "linkLabel": "Stel ons een vraag"
+  },
+  {
+    "question": "Waar kan ik installatiehandleidingen en video's vinden?",
+    "answer": "Het installatiegedeelte bevat PDF-handleidingen, video's en hun QR-codes om u te begeleiden bij het monteren van de kit.",
+    "href": "/nl/installation/",
+    "linkLabel": "Handleidingen en video's openen"
+  },
+  {
+    "question": "Hoeveel kost het kit?",
+    "answer": "De complete set voor de V100 Mandello of V100 Stelvio, inclusief de alarmlichtindicator, kost € 95, plus verzendkosten. Zie onze productenpagina voor details.",
+    "href": "/nl/produits/",
+    "linkLabel": "Bekijk de kits"
+  },
+  {
+    "question": "Hoe bestel ik mijn kit?",
+    "answer": "Vul het contactformulier in en vertel ons uw motormodel. We nemen zo snel mogelijk contact met u op om uw bestelling af te ronden.",
+    "href": "/nl/contact/#haut-de-page",
+    "linkLabel": "Bestel of neem contact met ons op"
+  }
+];
+---
+<BaseLayout lang="nl" title="FAQ" description="Antwoorden op veelgestelde vragen over onze producten.">
+  <main>
+    <section class="page-intro faq-intro">
+      <h1>FAQ</h1>
+      <p>Antwoorden op veelgestelde vragen over onze producten.</p>
+    </section>
+    <FaqList items={items} />
+  </main>
+</BaseLayout>
+
+<style>
+  .page-intro.faq-intro {
+    min-height: 0;
+    padding-bottom: 40px;
+  }
+</style>

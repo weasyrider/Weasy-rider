@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CustomerExperience from './CustomerExperience.astro';
 import CustomerExperienceHint from './CustomerExperienceHint.astro';
-interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' | 'nl' }
 const {lang = 'fr'} = Astro.props;
 const content = {
   fr: {
@@ -21,6 +21,7 @@ const content = {
     caption: 'Immagine illustrativa generata e ritoccata con l’IA.',
     scaleNote: 'Il cablaggio e il WAM appaiono molto più grandi in questa illustrazione rispetto alla realtà. La foto non consente di valutarne le dimensioni reali.',
   },
+  nl: {"disclaimer": "Afbeelding uitsluitend ter illustratie.", "title": "Onze klanten zijn blij", "intro": "Het plezier om je Moto Guzzi uit te rusten met Weasy Rider.", "alt": "Illustratief beeld: een glimlachende rijder ontdekt zijn Weasy Rider-kit in een werkplaats naast een V100 Mandello en een Stelvio met verlichte richtingaanwijzers.", "caption": "Illustratieve afbeelding gegenereerd en bewerkt met behulp van AI.", "scaleNote": "De kabelboom en WAM lijken in deze illustratie aanzienlijk groter dan in werkelijkheid. De foto toont niet hun werkelijke schaal."},
   en: {
     disclaimer: 'Image for illustration purposes only.',
     title: 'Our customers are happy',
