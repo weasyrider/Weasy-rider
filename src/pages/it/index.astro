@@ -27,10 +27,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <div class="warning-demo" aria-hidden="true">
             <svg viewBox="0 0 24 24"><path d="M12 4 21 20H3Z M12 9v5 M12 16v1" /></svg>
           </div>
+          <svg class="dashboard-indicator dashboard-indicator-left" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12 12 2v6h10v8H12v6Z" /></svg>
+          <svg class="dashboard-indicator dashboard-indicator-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12 12 2v6H2v8h10v6Z" /></svg>
           <div class="warning-controls warning-controls-with-pointers" role="group" aria-label="Comando degli indicatori di direzione">
-            <button type="button" data-direction aria-label="Indicatore sinistro">←</button>
+            <button type="button" data-direction="left" aria-label="Indicatore sinistro">←</button>
             <button type="button" data-reset aria-label="Disattiva l’indicatore">●</button>
-            <button type="button" data-direction aria-label="Indicatore destro">→</button>
+            <button type="button" data-direction="right" aria-label="Indicatore destro">→</button>
           </div>
           <div class="warning-test-callout" aria-hidden="true">Prova qui<span>↓</span><span>↓</span><span class="warning-test-diagonal">↓</span></div>
           </div><p class="warning-help" aria-live="polite"><strong class="warning-click">Fai clic</strong> su <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, poi subito su <span class="warning-key warning-reset-key">●</span>.</p>
@@ -59,32 +61,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   }
 </style>
 <script>
-  for (const demo of document.querySelectorAll('.product-promo-photo')) {
-    const lamp = demo.querySelector('.warning-demo');
-    const help = demo.querySelector('.warning-help');
-    let lastDirection = -Infinity;
-    let active = false;
-    let timeout = 0;
-    const gestureWindow = 1000;
-
-    for (const direction of demo.querySelectorAll('[data-direction]')) {
-      direction.addEventListener('click', () => {
-        lastDirection = performance.now();
-        clearTimeout(timeout);
-        help.innerHTML = '<strong class="warning-click">Fai clic</strong> su <span class="warning-key warning-reset-key">●</span>.';
-        timeout = window.setTimeout(() => {
-          help.innerHTML = '<strong class="warning-click">Fai clic</strong> su <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, poi subito su <span class="warning-key warning-reset-key">●</span>.';
-        }, gestureWindow);
-      });
-    }
-
-    demo.querySelector('[data-reset]').addEventListener('click', () => {
-      if (performance.now() - lastDirection > gestureWindow) return;
-      lastDirection = -Infinity;
-      clearTimeout(timeout);
-      active = !active;
-      lamp.classList.toggle('is-blinking', active);
-      help.innerHTML = active ? 'Quattro frecce attive. Ripeti il gesto per spegnerle.' : 'Quattro frecce disattivate. <strong class="warning-click">Fai clic</strong> su <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, poi su <span class="warning-key warning-reset-key">●</span>.';
-    });
-  }
+  import { initializeWarningDemo } from '../../scripts/warning-demo.js';
+  initializeWarningDemo({ pending: '<strong class="warning-click">Fai clic</strong> su <span class="warning-key warning-reset-key">●</span>.', active: 'Quattro frecce attive. Ripeti il gesto per spegnerle.', off: 'Quattro frecce disattivate. <strong class="warning-click">Fai clic</strong> su <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, poi su <span class="warning-key warning-reset-key">●</span>.' });
 </script>

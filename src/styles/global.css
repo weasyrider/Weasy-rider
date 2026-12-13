@@ -144,6 +144,28 @@
 .warning-controls button:active { background: #45484d; }
 .product-promo-photo .warning-help { margin: 8px 0 0; }
 .warning-image { position: relative; }
+.dashboard-indicator {
+  position: absolute;
+  top: 32.9%;
+  width: 1.05%;
+  height: auto;
+  transform: translate(-50%, -50%);
+  padding: 0.2%;
+  box-sizing: content-box;
+  background: #10191a;
+  fill: #173a2b;
+  pointer-events: none;
+}
+.dashboard-indicator-left { left: 38.48%; }
+.dashboard-indicator-right { left: 60.06%; }
+.dashboard-indicator.is-lit {
+  fill: #62ff9c;
+  filter: drop-shadow(0 0 2px #24df73);
+}
+.warning-demo.is-demo-lit svg {
+  stroke: #ff626c;
+  filter: drop-shadow(0 0 3px #ff3844);
+}
 
 /* Homepage benefits and warning demonstration */
 .benefits {
