@@ -72,9 +72,9 @@ export function initializeWarningDemo(messages) {
       render();
       // Rotate around the inserted blade before withdrawing the key. The
       // perspective and changing visible width suggest the flat head turning.
-      const onPosition = 'perspective(180px) translateY(0) rotateZ(0deg) rotateY(0deg)';
-      const offPosition = 'perspective(180px) translateY(0) rotateZ(-65deg) rotateY(-55deg)';
-      const liftedPosition = 'perspective(180px) translateY(-110%) rotateZ(-65deg) rotateY(-55deg)';
+      const onPosition = 'perspective(180px) translateY(0) rotateZ(25deg) rotateY(55deg)';
+      const offPosition = 'perspective(180px) translateY(0) rotateZ(-40deg) rotateY(-15deg)';
+      const liftedPosition = 'perspective(180px) translateY(-110%) rotateZ(-40deg) rotateY(-15deg)';
       const frames = inserting ? [
         { transform: liftedPosition, opacity: 0, offset: 0 },
         { transform: offPosition, opacity: 1, offset: .45 },

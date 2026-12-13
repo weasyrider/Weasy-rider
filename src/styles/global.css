@@ -164,7 +164,7 @@
   height: 14%;
   aspect-ratio: auto;
   object-fit: contain;
-  transform-origin: 25% 90%;
+  transform-origin: 50% 85%;
   pointer-events: none;
 }
 .is-key-animating .ignition-moving-key { display: block; }
