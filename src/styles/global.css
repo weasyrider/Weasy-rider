@@ -176,12 +176,14 @@
   text-align: center;
 }
 .warning-ignition button {
-  background: #202b31;
+  background: #bd1028;
   color: #fff;
   border: 2px solid #ff3844;
   border-radius: 4px;
-  padding: 8px 12px;
+  padding: 10px 14px;
   font: inherit;
+  font-size: 15px;
+  font-weight: 700;
   cursor: pointer;
 }
 .warning-ignition button:focus-visible { outline: 2px solid #ff3844; outline-offset: 3px; }
