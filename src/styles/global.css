@@ -144,6 +144,27 @@
 .warning-controls button:active { background: #45484d; }
 .product-promo-photo .warning-help { margin: 8px 0 0; }
 .warning-image { position: relative; }
+.warning-ignition {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 14px;
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+}
+.warning-ignition button {
+  background: #202b31;
+  color: #fff;
+  border: 1px solid #fff;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.warning-ignition button:focus-visible { outline: 2px solid #ff3844; outline-offset: 3px; }
+.warning-controls button:disabled { opacity: .5; cursor: not-allowed; }
 .dashboard-indicator {
   position: absolute;
   top: 32.9%;
