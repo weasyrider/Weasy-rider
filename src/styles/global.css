@@ -181,6 +181,7 @@
   line-height: 1.5;
   text-align: center;
 }
+.warning-operation-first { color: #62ff9c; }
 .warning-ignition button {
   background: #bd1028;
   color: #fff;
