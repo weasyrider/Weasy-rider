@@ -1,0 +1,19 @@
+---
+import content from '../data/customer-confidence.json';
+interface Props { lang?: keyof typeof content }
+const { lang = 'fr' } = Astro.props;
+const text = content[lang];
+const prefix = lang === 'fr' ? '' : `/${lang}`;
+---
+<section class="product-confidence" aria-labelledby={`confidence-title-${lang}`}>
+  <figure><img src="/images/kits/kit-complet.webp" width="1600" height="1321" alt={text.photo} loading="lazy" /><figcaption>{text.photo}</figcaption></figure>
+  <div>
+    <h3 id={`confidence-title-${lang}`} class="confidence-title">{text.title}</h3>
+    <ul class="confidence-points">{text.points.map(([title, detail]) => <li><span class="check" aria-hidden="true">✓</span><div><h4>{title}</h4><p>{detail}</p></div></li>)}</ul>
+    <a class="order-button" href={`${prefix}/contact/#haut-de-page`}>{text.order}</a>
+    <p class="shipping-note">{text.shipping}</p>
+  </div>
+</section>
+<style>
+.product-confidence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:38px;align-items:start;max-width:1160px;margin:32px 0 0}.product-confidence figure{margin:0;padding:12px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff05}.product-confidence img{display:block;width:100%;height:330px;object-fit:contain}.product-confidence figcaption{font-size:12px;color:#c6cfd5;text-align:center;margin:10px 0 0}.confidence-title{font-size:clamp(23px,2.2vw,30px);line-height:1.2;margin:0 0 18px}.confidence-points{list-style:none;padding:0;margin:0 0 22px;border-top:1px solid #ffffff25}.confidence-points li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff25}.check{flex:0 0 24px;color:#73e69c;font-size:23px;line-height:1.2}.confidence-points h4{font-size:16px;line-height:1.35;margin:0 0 6px}.confidence-points p{font-size:14px;line-height:1.6;color:#c6cfd5;margin:0}.product-confidence .shipping-note{font-size:12px;line-height:1.6;color:#c6cfd5;margin:10px 0 0}.product-confidence .order-button{margin-top:0}@media(max-width:760px){.product-confidence{grid-template-columns:1fr;gap:24px}.product-confidence figure{order:2}.product-confidence img{height:250px}.product-confidence .order-button{display:flex;justify-content:center;text-align:center}}
+</style>

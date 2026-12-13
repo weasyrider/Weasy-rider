@@ -1,0 +1,157 @@
+{
+  "fr": {
+    "title": "Votre Moto Guzzi. Son circuit d’origine préservé.",
+    "photo": "Le kit Weasy Rider · Photo réelle du matériel",
+    "points": [
+      [
+        "Sans modification du circuit électrique",
+        "Un faisceau spécifique plug and play : les branchements d’origine de votre moto sont conservés."
+      ],
+      [
+        "Une installation réversible",
+        "Le kit peut être retiré pour retrouver la configuration d’origine."
+      ],
+      [
+        "Un accompagnement pour l’installation",
+        "Notices et vidéos à votre disposition. Une question ? Contactez-nous, nous vous aidons."
+      ]
+    ],
+    "order": "Commander mon kit",
+    "shipping": "Les frais de port et le délai vous sont précisés par e-mail avant votre commande.",
+    "eyebrow": "Entre Guzzistes, votre expérience compte",
+    "reviewTitle": "Vous avez installé votre kit ? Racontez-nous.",
+    "reviewIntro": "Votre retour peut aider un autre motard à choisir son kit et à préparer son installation.",
+    "prompts": [
+      "Votre modèle de moto",
+      "Votre installation",
+      "Votre avis, en toute liberté"
+    ],
+    "reviewBody": "Quelques mots suffisent. Et si vous le souhaitez, une photo de votre moto équipée sera la bienvenue !",
+    "share": "Partager mon expérience",
+    "permission": "Nous vous demanderons votre accord avant toute publication sur le site."
+  },
+  "en": {
+    "title": "Your Moto Guzzi. Its original wiring preserved.",
+    "photo": "The Weasy Rider kit · Actual product photo",
+    "points": [
+      [
+        "No changes to the electrical system",
+        "A dedicated plug and play wiring harness preserves your motorcycle’s original connections."
+      ],
+      [
+        "Reversible installation",
+        "The kit can be removed to restore the original configuration."
+      ],
+      [
+        "Installation support",
+        "Manuals and videos are available. Have a question? Contact us — we’re here to help."
+      ]
+    ],
+    "order": "Order my kit",
+    "shipping": "Shipping costs and the delivery timeframe are confirmed by email before you order.",
+    "eyebrow": "Fellow Guzzi riders, your experience matters",
+    "reviewTitle": "Installed your kit? Tell us about it.",
+    "reviewIntro": "Your feedback can help another rider choose a kit and prepare for installation.",
+    "prompts": [
+      "Your motorcycle model",
+      "Your installation",
+      "Your honest opinion"
+    ],
+    "reviewBody": "A few words are enough. And if you wish, a photo of your equipped motorcycle is welcome too!",
+    "share": "Share my experience",
+    "permission": "We will ask for your permission before publishing anything on the website."
+  },
+  "it": {
+    "title": "La tua Moto Guzzi. Il suo impianto originale preservato.",
+    "photo": "Il kit Weasy Rider · Foto reale del prodotto",
+    "points": [
+      [
+        "Nessuna modifica all’impianto elettrico",
+        "Un cablaggio specifico plug and play mantiene intatti i collegamenti originali della tua moto."
+      ],
+      [
+        "Installazione reversibile",
+        "Il kit può essere rimosso per ripristinare la configurazione originale."
+      ],
+      [
+        "Supporto per l’installazione",
+        "Manuali e video a tua disposizione. Hai una domanda? Contattaci, ti aiutiamo."
+      ]
+    ],
+    "order": "Ordina il mio kit",
+    "shipping": "Le spese di spedizione e i tempi vengono precisati via e-mail prima dell’ordine.",
+    "eyebrow": "Tra Guzzisti, la tua esperienza conta",
+    "reviewTitle": "Hai installato il tuo kit? Raccontacelo.",
+    "reviewIntro": "La tua esperienza può aiutare un altro motociclista a scegliere il kit e a preparare l’installazione.",
+    "prompts": [
+      "Il modello della tua moto",
+      "La tua installazione",
+      "La tua opinione, in libertà"
+    ],
+    "reviewBody": "Bastano poche parole. E se vuoi, sarà gradita anche una foto della tua moto equipaggiata!",
+    "share": "Condividi la mia esperienza",
+    "permission": "Ti chiederemo il consenso prima di qualsiasi pubblicazione sul sito."
+  },
+  "de": {
+    "title": "Deine Moto Guzzi. Die Originalverkabelung bleibt erhalten.",
+    "photo": "Das Weasy Rider Kit · Echtes Produktfoto",
+    "points": [
+      [
+        "Keine Änderung an der Fahrzeugelektrik",
+        "Ein modellspezifischer Plug-and-play-Kabelbaum erhält die Originalanschlüsse deines Motorrads."
+      ],
+      [
+        "Rückrüstbare Installation",
+        "Das Kit lässt sich entfernen, um den Originalzustand wiederherzustellen."
+      ],
+      [
+        "Unterstützung beim Einbau",
+        "Anleitungen und Videos stehen bereit. Eine Frage? Kontaktiere uns, wir helfen dir."
+      ]
+    ],
+    "order": "Mein Kit bestellen",
+    "shipping": "Versandkosten und Lieferzeit werden dir vor der Bestellung per E-Mail mitgeteilt.",
+    "eyebrow": "Unter Guzzisti zählt deine Erfahrung",
+    "reviewTitle": "Kit eingebaut? Erzähl uns davon.",
+    "reviewIntro": "Deine Rückmeldung kann anderen Motorradfahrern bei der Auswahl des Kits und der Vorbereitung des Einbaus helfen.",
+    "prompts": [
+      "Dein Motorradmodell",
+      "Dein Einbau",
+      "Deine ehrliche Meinung"
+    ],
+    "reviewBody": "Ein paar Worte genügen. Wenn du möchtest, freuen wir uns auch über ein Foto deines ausgerüsteten Motorrads!",
+    "share": "Meine Erfahrung teilen",
+    "permission": "Vor einer Veröffentlichung auf der Website bitten wir dich um deine Zustimmung."
+  },
+  "es": {
+    "title": "Tu Moto Guzzi. Su instalación eléctrica original intacta.",
+    "photo": "El kit Weasy Rider · Foto real del producto",
+    "points": [
+      [
+        "Sin modificar el circuito eléctrico",
+        "Un cableado específico plug and play conserva las conexiones originales de tu moto."
+      ],
+      [
+        "Instalación reversible",
+        "El kit se puede retirar para recuperar la configuración original."
+      ],
+      [
+        "Ayuda para la instalación",
+        "Manuales y vídeos a tu disposición. ¿Tienes alguna pregunta? Contacta con nosotros, te ayudamos."
+      ]
+    ],
+    "order": "Pedir mi kit",
+    "shipping": "Los gastos de envío y el plazo se indican por correo electrónico antes de realizar el pedido.",
+    "eyebrow": "Entre Guzzistas, tu experiencia cuenta",
+    "reviewTitle": "¿Has instalado tu kit? Cuéntanoslo.",
+    "reviewIntro": "Tu experiencia puede ayudar a otro motorista a elegir su kit y preparar la instalación.",
+    "prompts": [
+      "El modelo de tu moto",
+      "Tu instalación",
+      "Tu opinión, con total libertad"
+    ],
+    "reviewBody": "Bastan unas palabras. Y si quieres, ¡también será bienvenida una foto de tu moto equipada!",
+    "share": "Compartir mi experiencia",
+    "permission": "Te pediremos permiso antes de publicar cualquier contenido en el sitio."
+  }
+}

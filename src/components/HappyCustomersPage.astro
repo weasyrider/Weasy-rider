@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CustomerExperience from './CustomerExperience.astro';
 interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
 const {lang = 'fr'} = Astro.props;
 const content = {
@@ -56,6 +57,7 @@ const text = content[lang];
         <img src="/images/weasy-rider-motard-thierry-net.webp" width="1536" height="1024" alt={text.alt} fetchpriority="high" />
         <figcaption><span class="scale-note">{text.scaleNote}</span><span>{text.disclaimer} {text.caption}</span></figcaption>
       </figure>
+      <CustomerExperience lang={lang} />
     </div>
   </main>
 </BaseLayout>
