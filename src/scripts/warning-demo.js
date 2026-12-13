@@ -14,6 +14,8 @@ export function initializeWarningDemo(messages) {
     const gestureWindow = 1000;
     let warning = false;
     let ignition = true;
+    let movingKey = false;
+    const keyImage = demo.querySelector('.ignition-moving-key');
     let direction = null;
     let lastDirection = -Infinity;
     let timeout = 0;
@@ -36,30 +38,63 @@ export function initializeWarningDemo(messages) {
         blinkTimer = window.setInterval(() => { lit = !lit; paint(); }, 500);
       }
       for (const button of controls) {
-        button.disabled = !ignition;
+        button.disabled = !ignition || movingKey;
         button.setAttribute('aria-pressed', String(direction === button.dataset.direction));
       }
-      reset.disabled = !ignition;
+      reset.disabled = !ignition || movingKey;
+      ignitionButton.disabled = movingKey;
+      ignitionButton.setAttribute('aria-busy', String(movingKey));
       ignitionButton.setAttribute('aria-pressed', String(ignition));
       ignitionButton.textContent = ignition ? messages.removeKey : messages.insertKey;
       ignitionStatus.textContent = ignition ? messages.ignitionOn : messages.ignitionOff;
       demo.classList.toggle('is-ignition-off', !ignition);
     }
 
-    ignitionButton.addEventListener('click', () => {
-      ignition = !ignition;
+    ignitionButton.addEventListener('click', async () => {
+      if (movingKey) return;
+      const inserting = !ignition;
       direction = null;
       lastDirection = -Infinity;
       window.clearTimeout(timeout);
-      help.innerHTML = ignition
-        ? (warning ? messages.active : initialHelp)
-        : (warning ? messages.retained : messages.needsIgnition);
+      const setIgnition = () => {
+        ignition = inserting;
+        help.innerHTML = ignition
+          ? (warning ? messages.active : initialHelp)
+          : (warning ? messages.retained : messages.needsIgnition);
+        render();
+      };
+      if (!keyImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        setIgnition();
+        return;
+      }
+      movingKey = true;
+      demo.classList.add('is-key-animating');
       render();
+      const frames = inserting ? [
+        { transform: 'translateY(-100%) rotate(-35deg)', opacity: 0, offset: 0 },
+        { transform: 'translateY(0) rotate(-35deg)', opacity: 1, offset: .5 },
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1, offset: 1 },
+      ] : [
+        { transform: 'translateY(0) rotate(0deg)', opacity: 1, offset: 0 },
+        { transform: 'translateY(0) rotate(-35deg)', opacity: 1, offset: .45 },
+        { transform: 'translateY(-100%) rotate(-35deg)', opacity: 0, offset: 1 },
+      ];
+      const animation = keyImage.animate(frames, { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
+      // The display switches off after turning the key, before pulling it out.
+      const switchTimer = !inserting ? window.setTimeout(setIgnition, 450) : 0;
+      try { await animation.finished; } finally {
+        window.clearTimeout(switchTimer);
+        setIgnition();
+        movingKey = false;
+        demo.classList.remove('is-key-animating');
+        animation.cancel();
+        render();
+      }
     });
 
     for (const button of controls) {
       button.addEventListener('click', () => {
-        if (!ignition) return;
+        if (!ignition || movingKey) return;
         direction = button.dataset.direction;
         lastDirection = performance.now();
         window.clearTimeout(timeout);
@@ -70,7 +105,7 @@ export function initializeWarningDemo(messages) {
     }
 
     reset.addEventListener('click', () => {
-      if (!ignition) return;
+      if (!ignition || movingKey) return;
       // A quick direction/cancel sequence toggles the kit. A later cancel only
       // stops the turn signal, resuming any previously activated warnings.
       if (direction && performance.now() - lastDirection <= gestureWindow) warning = !warning;

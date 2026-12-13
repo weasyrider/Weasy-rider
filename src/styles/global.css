@@ -154,6 +154,21 @@
   clip-path: inset(86% 47.5% 0 45.2% round 12%);
 }
 .is-ignition-off .ignition-key-removed { display: block; }
+.is-key-animating .ignition-key-removed { display: block; }
+.product-promo-photo .ignition-moving-key {
+  display: none;
+  position: absolute;
+  left: 45%;
+  top: 85.4%;
+  width: 6.5%;
+  height: 14%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  transform-origin: 40% 88%;
+  pointer-events: none;
+}
+.is-key-animating .ignition-moving-key { display: block; }
+.warning-ignition button:disabled { cursor: wait; }
 .dashboard-power-off {
   display: none;
   position: absolute;
