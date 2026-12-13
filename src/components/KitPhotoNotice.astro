@@ -9,11 +9,12 @@ const translations = {
   de: { message: 'Detailliertes Foto des Kits folgt in allernächster Zeit.', close: 'Schließen', gallery: 'Fotos des Kits', labels: ['Komplettes Kit', 'Weasy Rider Kabelbaum', 'WAM-Modul', 'Kontrollleuchte und Stecker', 'Steckverbinder', 'Warnblink-Kontrollleuchte'] },
 };
 const text = translations[lang];
+const viewKit = { fr: 'Voir le kit', it: 'Vedi il kit', en: 'View the kit', de: 'Kit ansehen', es: 'Ver el kit' }[lang];
 const hasPhotos = model !== 'V7';
 const photos = ['kit-complet', 'faisceau', 'wam', 'voyant-connecteur', 'connecteurs', 'voyant'];
 const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`;
 ---
-<button type="button" class="kit-photo-trigger" data-kit-photo={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>{model}</button>
+<button type="button" class:list={['kit-photo-trigger', { 'kit-photo-button': hasPhotos }]} data-kit-photo={dialogId} aria-haspopup="dialog" aria-controls={dialogId}>{model}{hasPhotos && <span> — {viewKit}</span>}</button>
 <dialog id={dialogId} class:list={['kit-photo-notice', { 'has-photos': hasPhotos }]} aria-labelledby={`${dialogId}-title`}>
   <header><h2 id={`${dialogId}-title`}>{hasPhotos ? `${text.gallery} — ${model}` : model}</h2><form method="dialog"><button type="submit" autofocus>{text.close}</button></form></header>
   {hasPhotos ? <div class="kit-gallery">
@@ -44,6 +45,7 @@ const dialogId = `kit-photo-${lang}-${model.toLowerCase().replace(/\s+/g, '-')}`
 <style>
 .kit-photo-trigger{display:inline;padding:0;border:0;background:none;color:#ff5959;font:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .kit-photo-trigger:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.kit-photo-button{display:inline-block;padding:9px 13px;margin:5px 0;border:1px solid #ff5959;border-radius:5px;background:#c4162a;color:#fff;text-decoration:none;font-size:15px;line-height:1.45;font-weight:700;text-align:left}.kit-photo-button:hover{background:#e01b36}.kit-photo-button:focus-visible{outline-color:#fff}
 .kit-photo-notice{box-sizing:border-box;width:min(420px,calc(100% - 32px));max-height:calc(100svh - 32px);padding:24px;border:1px solid #ff5959;border-radius:8px;background:#17232b;color:#fff;box-shadow:0 12px 50px #0006;overflow:auto}
 .kit-photo-notice.has-photos{width:min(920px,calc(100% - 32px))}
 .kit-photo-notice::backdrop{background:#000b}
