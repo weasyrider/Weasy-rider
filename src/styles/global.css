@@ -144,6 +144,16 @@
 .warning-controls button:active { background: #45484d; }
 .product-promo-photo .warning-help { margin: 8px 0 0; }
 .warning-image { position: relative; }
+.product-promo-photo .ignition-key-removed {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  clip-path: inset(86% 47.5% 0 45.2% round 12%);
+}
+.is-ignition-off .ignition-key-removed { display: block; }
 .dashboard-power-off {
   display: none;
   position: absolute;
@@ -168,7 +178,7 @@
 .warning-ignition button {
   background: #202b31;
   color: #fff;
-  border: 1px solid #fff;
+  border: 2px solid #ff3844;
   border-radius: 4px;
   padding: 8px 12px;
   font: inherit;
