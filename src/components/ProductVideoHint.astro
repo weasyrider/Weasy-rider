@@ -1,0 +1,24 @@
+---
+interface Props { lang?: 'fr' | 'it' | 'en' | 'de' | 'es' }
+const { lang = 'fr' } = Astro.props;
+const labels = {
+  fr: 'Voir les vidéos', it: 'Guarda i video', en: 'Watch the videos',
+  de: 'Videos ansehen', es: 'Ver los vídeos',
+};
+---
+<div class="product-video-hint">
+  <a href="#videos-produits"><span>{labels[lang]}</span><svg viewBox="0 0 32 52" width="32" height="52" aria-hidden="true"><path d="M16 3v44M4 35l12 12 12-12" /></svg></a>
+</div>
+<script>
+  const hint = document.querySelector<HTMLElement>('.product-video-hint');
+  const videos = document.getElementById('videos-produits');
+  if (hint && videos) {
+    const update = () => hint.classList.toggle('has-reached-videos', videos.getBoundingClientRect().top < window.innerHeight * .8);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
+<style>
+.product-video-hint{position:fixed;z-index:3;right:18px;top:calc(50% + 150px);transform:translateY(-50%)}.product-video-hint a{display:flex;flex-direction:column;align-items:center;gap:8px;max-width:84px;padding:12px 8px;border:1px solid #ff5959;border-radius:8px;background:#10171df2;color:#ff5959;text-align:center;text-decoration:none;font-size:14px;font-weight:700;line-height:1.35}.product-video-hint svg{fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}.product-video-hint a:hover{background:#26333b;color:#fff}.product-video-hint a:focus-visible{outline:2px solid #fff;outline-offset:4px}.has-reached-videos{visibility:hidden;pointer-events:none}:global(#videos-produits){scroll-margin-top:24px}@media(max-width:1050px),(max-height:650px){.product-video-hint{position:static;transform:none;display:flex;justify-content:flex-end;margin-top:24px}.product-video-hint a{max-width:none;flex-direction:row;padding:10px 16px}.product-video-hint svg{width:24px;height:38px}.has-reached-videos{visibility:visible;pointer-events:auto}}
+</style>
