@@ -5,7 +5,7 @@ const { lang = 'fr' } = Astro.props;
 const text = content[lang];
 const prefix = lang === 'fr' ? '' : `/${lang}`;
 ---
-<section class="customer-experience" aria-labelledby={`experience-title-${lang}`}>
+<section class="customer-experience" id="partager-experience" aria-labelledby={`experience-title-${lang}`}>
   <div><p class="experience-eyebrow">{text.eyebrow}</p><h2 id={`experience-title-${lang}`}>{text.reviewTitle}</h2><p>{text.reviewIntro}</p></div>
   <div><ul class="experience-prompts" aria-label={text.reviewTitle}>{text.prompts.map(prompt => <li>{prompt}</li>)}</ul><p>{text.reviewBody}</p><a class="experience-button" href={`${prefix}/contact/#haut-de-page`}>{text.share} <span aria-hidden="true">→</span></a><p class="experience-permission">{text.permission}</p></div>
 </section>
