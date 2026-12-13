@@ -70,18 +70,25 @@ export function initializeWarningDemo(messages) {
       movingKey = true;
       demo.classList.add('is-key-animating');
       render();
+      // Rotate around the inserted blade before withdrawing the key. The
+      // perspective and changing visible width suggest the flat head turning.
+      const onPosition = 'perspective(180px) translateY(0) rotateZ(0deg) rotateY(0deg)';
+      const offPosition = 'perspective(180px) translateY(0) rotateZ(-65deg) rotateY(-55deg)';
+      const liftedPosition = 'perspective(180px) translateY(-110%) rotateZ(-65deg) rotateY(-55deg)';
       const frames = inserting ? [
-        { transform: 'translateY(-100%) rotate(-35deg)', opacity: 0, offset: 0 },
-        { transform: 'translateY(0) rotate(-35deg)', opacity: 1, offset: .5 },
-        { transform: 'translateY(0) rotate(0deg)', opacity: 1, offset: 1 },
+        { transform: liftedPosition, opacity: 0, offset: 0 },
+        { transform: offPosition, opacity: 1, offset: .45 },
+        { transform: offPosition, opacity: 1, offset: .52 },
+        { transform: onPosition, opacity: 1, offset: 1 },
       ] : [
-        { transform: 'translateY(0) rotate(0deg)', opacity: 1, offset: 0 },
-        { transform: 'translateY(0) rotate(-35deg)', opacity: 1, offset: .45 },
-        { transform: 'translateY(-100%) rotate(-35deg)', opacity: 0, offset: 1 },
+        { transform: onPosition, opacity: 1, offset: 0 },
+        { transform: offPosition, opacity: 1, offset: .48 },
+        { transform: offPosition, opacity: 1, offset: .55 },
+        { transform: liftedPosition, opacity: 0, offset: 1 },
       ];
-      const animation = keyImage.animate(frames, { duration: 1000, easing: 'ease-in-out', fill: 'forwards' });
+      const animation = keyImage.animate(frames, { duration: 1400, easing: 'ease-in-out', fill: 'forwards' });
       // The display switches off after turning the key, before pulling it out.
-      const switchTimer = !inserting ? window.setTimeout(setIgnition, 450) : 0;
+      const switchTimer = !inserting ? window.setTimeout(setIgnition, 675) : 0;
       try { await animation.finished; } finally {
         window.clearTimeout(switchTimer);
         setIgnition();
