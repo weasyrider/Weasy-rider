@@ -158,13 +158,13 @@
 .product-promo-photo .ignition-moving-key {
   display: none;
   position: absolute;
-  left: 46.3%;
-  top: 84%;
-  width: 5.5%;
-  height: 14%;
+  left: 44.3%;
+  top: 83%;
+  width: 8.2%;
+  height: 27%;
   aspect-ratio: auto;
   object-fit: contain;
-  transform-origin: 50% 85%;
+  transform-origin: 50% 50%;
   pointer-events: none;
 }
 .is-key-animating .ignition-moving-key { display: block; }

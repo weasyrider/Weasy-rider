@@ -72,26 +72,31 @@ export function initializeWarningDemo(messages) {
       render();
       // Rotate around the inserted blade before withdrawing the key. The
       // perspective and changing visible width suggest the flat head turning.
-      const onPosition = 'perspective(180px) translateY(0) rotateZ(25deg) rotateY(55deg)';
-      const offPosition = 'perspective(180px) translateY(0) rotateZ(-40deg) rotateY(-15deg)';
-      // Approach from the rider's foreground along the barrel's axis rather
-      // than dropping vertically from above. Keep the key's angle fixed until seated.
-      const liftedPosition = 'perspective(180px) translate(8%, 38%) scale(1.22) rotateZ(-40deg) rotateY(-15deg)';
+      const onPosition = 'perspective(180px) translateY(0) scale(.8) rotateZ(25deg) rotateY(55deg)';
+      const offPosition = 'perspective(180px) translateY(0) scale(.8) rotateZ(-40deg) rotateY(-15deg)';
+      // Reveal the metal blade before insertion, then progressively conceal it
+      // inside the barrel. Turning starts only after the blade is seated.
+      const liftedPosition = 'perspective(180px) translateY(-46%) scale(1.05) rotateZ(-40deg) rotateY(-15deg)';
+      const seatedClip = 'inset(0 0 50% 0)';
+      const exposedClip = 'inset(0 0 0 0)';
       const frames = inserting ? [
-        { transform: liftedPosition, opacity: 0, offset: 0 },
-        { transform: liftedPosition, opacity: 1, offset: .12 },
-        { transform: offPosition, opacity: 1, offset: .5 },
-        { transform: offPosition, opacity: 1, offset: .6 },
-        { transform: onPosition, opacity: 1, offset: 1 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 1, offset: 0 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 1, offset: .12 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 1, offset: .22 },
+        { transform: offPosition, clipPath: seatedClip, opacity: 1, offset: .6 },
+        { transform: offPosition, clipPath: seatedClip, opacity: 1, offset: .68 },
+        { transform: onPosition, clipPath: seatedClip, opacity: 1, offset: 1 },
       ] : [
-        { transform: onPosition, opacity: 1, offset: 0 },
-        { transform: offPosition, opacity: 1, offset: .48 },
-        { transform: offPosition, opacity: 1, offset: .55 },
-        { transform: liftedPosition, opacity: 0, offset: 1 },
+        { transform: onPosition, clipPath: seatedClip, opacity: 1, offset: 0 },
+        { transform: offPosition, clipPath: seatedClip, opacity: 1, offset: .32 },
+        { transform: offPosition, clipPath: seatedClip, opacity: 1, offset: .4 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 1, offset: .8 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 1, offset: .88 },
+        { transform: liftedPosition, clipPath: exposedClip, opacity: 0, offset: 1 },
       ];
-      const animation = keyImage.animate(frames, { duration: 1700, easing: 'ease-in-out', fill: 'forwards' });
+      const animation = keyImage.animate(frames, { duration: 2400, easing: 'linear', fill: 'forwards' });
       // The display switches off after turning the key, before pulling it out.
-      const switchTimer = !inserting ? window.setTimeout(setIgnition, 820) : 0;
+      const switchTimer = !inserting ? window.setTimeout(setIgnition, 780) : 0;
       try { await animation.finished; } finally {
         window.clearTimeout(switchTimer);
         setIgnition();
