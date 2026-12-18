@@ -142,7 +142,7 @@
 }
 .warning-controls [data-direction] { color: #ff3844; font-weight: bold; }
 .warning-controls button:active { background: #45484d; }
-.product-promo-photo .warning-help { margin: 8px 0 0; }
+.product-promo-photo .warning-help { margin: 8px 0 0; min-height: 40px; }
 .warning-image { position: relative; }
 .product-promo-photo .ignition-key-removed {
   display: none;
