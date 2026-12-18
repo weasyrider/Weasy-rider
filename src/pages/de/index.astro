@@ -13,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
  <img class="france-map" src="/images/france.svg" alt="Karte von Frankreich" />
 </div>
 
-      <div class="hero-copy"><h1>Automatisches Warnblinklicht.<br />Ganz einfach.</h1><div class="red-rule"></div><h2>Du entscheidest.<br />Weasy Rider erledigt den Rest.</h2><p>Du schaltest das Warnblinklicht manuell ein. Beim Blinken wird es vorübergehend unterbrochen und nach dem Ausschalten des Blinkers automatisch wieder aktiviert. Du behältst jederzeit die Kontrolle.</p><p class="warranty-note">Die Originalverkabelung deines Motorrads bleibt unverändert und die Herstellergarantie erhalten.</p><div class="compatible">Kompatibel mit <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in Entwicklung)</span></b></div><a class="order-button" href="/de/contact/#haut-de-page">Mein Kit bestellen</a></div>
+      <div class="hero-copy"><h1>Automatisches Warnblinklicht.<br />Ganz einfach.</h1><div class="red-rule"></div><h2>Du entscheidest.<br />Weasy Rider erledigt den Rest.</h2><p>Du schaltest das Warnblinklicht manuell ein. Beim Blinken wird es vorübergehend unterbrochen und nach dem Ausschalten des Blinkers automatisch wieder aktiviert. Du behältst jederzeit die Kontrolle.</p><p class="warranty-note">Die Originalverkabelung deines Motorrads bleibt unverändert und die Herstellergarantie erhalten. Es wird kein zusätzlicher Schalter am Lenker angebracht.</p><div class="compatible">Kompatibel mit <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in Entwicklung)</span></b></div><a class="order-button" href="/de/contact/#haut-de-page">Mein Kit bestellen</a></div>
     </section>
     <section class="benefits" aria-label="Die Vorteile von Weasy Rider">
       <div class="benefits-list">
@@ -21,6 +21,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <article class="benefit"><div class="benefit-icon">☝</div><h3>Manuell einschalten</h3><div class="red-rule"></div><p>Du entscheidest, wann das Warnblinklicht eingeschaltet wird.</p></article>
         <article class="benefit"><div class="benefit-icon">↔</div><h3>Automatischer Betrieb</h3><div class="red-rule"></div><p>Beim Blinken wird das Warnblinklicht unterbrochen. Nach dem Ausschalten des Blinkers wird es automatisch wieder aktiviert.</p></article>
         <article class="benefit"><div class="benefit-icon">♢</div><h3>Alles unter Kontrolle</h3><div class="red-rule"></div><p>Du behältst jederzeit die Kontrolle.</p></article>
+        <article class="benefit"><div class="benefit-icon">⚡</div><h3>Bleibt bei ausgeschalteter Zündung bei Bedarf aktiv</h3><div class="red-rule"></div><p>In diesem Fall ist der Lenkerschalter inaktiv.</p></article>
       </div>
       <div class="product-promo"><div class="product-promo-photo"><div class="warning-image">
           <img src="/images/tableau-de-bord-v100.webp" alt="Cockpit der Moto Guzzi V100 Mandello" width="1024" height="683" />
@@ -70,3 +71,4 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   import { initializeWarningDemo } from '../../scripts/warning-demo.js';
   initializeWarningDemo({ ignitionOn: "Zündung an · Schlüssel eingesteckt", removeKey: "Zündung ausschalten / Schlüssel abziehen", insertKey: "Schlüssel einstecken / Zündung einschalten", ignitionOff: "Zündung aus · Schlüssel abgezogen", retained: "Das Warnblinklicht bleibt auch ohne Schlüssel aktiv. Schalte die Zündung wieder ein, um es ausschalten zu können.", needsIgnition: "Stecke den Schlüssel ein und schalte die Zündung ein, um die Bedienelemente zu verwenden.", pending: '<strong class="warning-click">Klicke</strong> auf <span class="warning-key warning-reset-key">●</span>.', active: 'Warnblinklicht eingeschaltet. Zum Ausschalten die Bedienfolge wiederholen.', off: 'Warnblinklicht ausgeschaltet. <strong class="warning-click">Klicke</strong> auf <strong class="warning-click warning-direction warning-key">←</strong> oder <strong class="warning-click warning-direction warning-key">→</strong>, dann auf <span class="warning-key warning-reset-key">●</span>.' });
 </script>
+

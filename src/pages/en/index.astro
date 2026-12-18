@@ -13,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
  <img class="france-map" src="/images/france.svg" alt="Map of France" />
 </div>
 
-      <div class="hero-copy"><h1>Automatic hazard lights.<br />Made simple.</h1><div class="red-rule"></div><h2>You decide.<br />Weasy Rider takes care of the rest.</h2><p>Switch on the hazard lights manually. They pause while a turn signal is on and resume automatically when you cancel it. You stay in control throughout.</p><p class="warranty-note">Your motorcycle’s original wiring stays intact, preserving the manufacturer’s warranty.</p><div class="compatible">Compatible with <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in development)</span></b></div><a class="order-button" href="/en/contact/#haut-de-page">Order my kit</a></div>
+      <div class="hero-copy"><h1>Automatic hazard lights.<br />Made simple.</h1><div class="red-rule"></div><h2>You decide.<br />Weasy Rider takes care of the rest.</h2><p>Switch on the hazard lights manually. They pause while a turn signal is on and resume automatically when you cancel it. You stay in control throughout.</p><p class="warranty-note">Your motorcycle’s original wiring stays intact, preserving the manufacturer’s warranty. No additional handlebar button is added.</p><div class="compatible">Compatible with <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in development)</span></b></div><a class="order-button" href="/en/contact/#haut-de-page">Order my kit</a></div>
     </section>
     <section class="benefits" aria-label="Weasy Rider benefits">
       <div class="benefits-list">
@@ -21,6 +21,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <article class="benefit"><div class="benefit-icon">☝</div><h3>Manual activation</h3><div class="red-rule"></div><p>You decide when to switch on the hazard lights.</p></article>
         <article class="benefit"><div class="benefit-icon">↔</div><h3>Automatic operation</h3><div class="red-rule"></div><p>The hazard lights pause while a turn signal is on and resume when you cancel it.</p></article>
         <article class="benefit"><div class="benefit-icon">♢</div><h3>Stay in control</h3><div class="red-rule"></div><p>You stay in control at all times.</p></article>
+        <article class="benefit"><div class="benefit-icon">⚡</div><h3>Stays active with ignition off if needed</h3><div class="red-rule"></div><p>In this case, the handlebar switch is inactive.</p></article>
       </div>
       <div class="product-promo"><div class="product-promo-photo"><div class="warning-image">
           <img src="/images/tableau-de-bord-v100.webp" alt="Moto Guzzi V100 Mandello dashboard" width="1024" height="683" />
@@ -70,3 +71,4 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   import { initializeWarningDemo } from '../../scripts/warning-demo.js';
   initializeWarningDemo({ ignitionOn: "Ignition on · key inserted", removeKey: "Switch ignition off / remove key", insertKey: "Insert key / switch ignition on", ignitionOff: "Ignition off · key removed", retained: "The hazard lights remain on without the key. Switch the ignition back on before turning them off.", needsIgnition: "Insert the key and switch the ignition on to use the controls.", pending: '<strong class="warning-click">Click</strong> <span class="warning-key warning-reset-key">●</span>.', active: 'Hazard lights on. Repeat the sequence to switch them off.', off: 'Hazard lights off. <strong class="warning-click">Click</strong> <strong class="warning-click warning-direction warning-key">←</strong> or <strong class="warning-click warning-direction warning-key">→</strong>, then click <span class="warning-key warning-reset-key">●</span>.' });
 </script>
+

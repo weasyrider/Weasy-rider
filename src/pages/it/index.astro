@@ -13,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
  <img class="france-map" src="/images/france.svg" alt="Mappa della Francia" />
 </div>
 
-      <div class="hero-copy"><h1>Quattro frecce automatiche.<br />Semplicemente.</h1><div class="red-rule"></div><h2>Tu decidi.<br />Weasy Rider automatizza.</h2><p>Il pilota attiva manualmente le quattro frecce. Quando si usano gli indicatori di direzione, le quattro frecce si disattivano temporaneamente e si riattivano automaticamente quando si spegne l’indicatore. Mantieni il controllo in ogni situazione.</p><p class="warranty-note">Il circuito elettrico della moto resta intatto e la garanzia del costruttore rimane valida.</p><div class="compatible">Compatibile con <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in fase di sviluppo)</span></b></div><a class="order-button" href="/it/contact/#haut-de-page">Ordina il tuo kit</a></div>
+      <div class="hero-copy"><h1>Quattro frecce automatiche.<br />Semplicemente.</h1><div class="red-rule"></div><h2>Tu decidi.<br />Weasy Rider automatizza.</h2><p>Il pilota attiva manualmente le quattro frecce. Quando si usano gli indicatori di direzione, le quattro frecce si disattivano temporaneamente e si riattivano automaticamente quando si spegne l’indicatore. Mantieni il controllo in ogni situazione.</p><p class="warranty-note">Il circuito elettrico della moto resta intatto e la garanzia del costruttore rimane valida. Non viene aggiunto alcun pulsante al manubrio.</p><div class="compatible">Compatibile con <b><span class="compatible-models"><span>V100 Mandello</span><span aria-hidden="true">·</span><span>V100 Stelvio</span></span> <span class="compatible-v7">V7 (in fase di sviluppo)</span></b></div><a class="order-button" href="/it/contact/#haut-de-page">Ordina il tuo kit</a></div>
     </section>
     <section class="benefits" aria-label="I vantaggi di Weasy Rider">
       <div class="benefits-list">
@@ -21,6 +21,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         <article class="benefit"><div class="benefit-icon">☝</div><h3>Attivazione manuale</h3><div class="red-rule"></div><p>Decidi tu quando attivare le quattro frecce.</p></article>
         <article class="benefit"><div class="benefit-icon">↔</div><h3>Gestione automatica</h3><div class="red-rule"></div><p>Gli indicatori di direzione interrompono le quattro frecce, che si riattivano automaticamente quando spegni l’indicatore.</p></article>
         <article class="benefit"><div class="benefit-icon">♢</div><h3>Sempre sotto controllo</h3><div class="red-rule"></div><p>Mantieni sempre il controllo della moto.</p></article>
+        <article class="benefit"><div class="benefit-icon">⚡</div><h3>Resta attivo a contatto disinserito se necessario</h3><div class="red-rule"></div><p>In questo caso, il comando al manubrio è inattivo.</p></article>
       </div>
       <div class="product-promo"><div class="product-promo-photo"><div class="warning-image">
           <img src="/images/tableau-de-bord-v100.webp" alt="Cruscotto della Moto Guzzi V100 Mandello" width="1024" height="683" />
@@ -70,3 +71,4 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   import { initializeWarningDemo } from '../../scripts/warning-demo.js';
   initializeWarningDemo({ ignitionOn: "Contatto inserito · chiave inserita", removeKey: "Disinserisci il contatto / togli la chiave", insertKey: "Inserisci la chiave / accendi il contatto", ignitionOff: "Contatto disinserito · chiave rimossa", retained: "Le quattro frecce restano attive anche senza chiave. Reinserisci il contatto per poterle spegnere.", needsIgnition: "Reinserisci la chiave e il contatto per usare i comandi.", pending: '<strong class="warning-click">Fai clic</strong> su <span class="warning-key warning-reset-key">●</span>.', active: 'Quattro frecce attive. Ripeti il gesto per spegnerle.', off: 'Quattro frecce disattivate. <strong class="warning-click">Fai clic</strong> su <strong class="warning-click warning-direction warning-key">←</strong> o <strong class="warning-click warning-direction warning-key">→</strong>, poi su <span class="warning-key warning-reset-key">●</span>.' });
 </script>
+
