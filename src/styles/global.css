@@ -60,7 +60,10 @@
     top: 12px;
     right: 12px;
     width: 115px;
-    padding-left: 8px;
+    padding: 5px 6px;
+    border: 0;
+    background: rgba(5,12,17,.48);
+    box-shadow: none;
   }
 
   .made-in-france-text {
