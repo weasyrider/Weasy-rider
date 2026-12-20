@@ -210,6 +210,8 @@
   text-align: center;
 }
 .holiday-note { margin: 0; padding: 15px 4%; background: #070e13; color: #62ff9c; text-align: center; font-size: 16px; line-height: 1.5; font-weight: 700; text-shadow: 0 0 8px rgba(98,255,156,.35); animation: holiday-note-blink 1.8s ease-in-out infinite; }
+@keyframes asap-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+.asap-name { animation: asap-blink 1.5s ease-in-out 20; }
 @keyframes holiday-note-blink { 0%, 100% { opacity: 1; } 50% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .holiday-note { animation: none; } }
 .warning-ignition button {
