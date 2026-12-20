@@ -51,7 +51,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 
 <style>
-  .holiday-note { margin: 0; padding: 14px 4%; background: #10171d; color: #62ff9c; text-align: center; font-size: 15px; line-height: 1.45; font-weight: 600; }
+  .holiday-note { margin: 0; padding: 14px 4%; background: #10171d; color: #62ff9c; text-align: center; font-size: 15px; line-height: 1.45; font-weight: 600; animation: holiday-note-blink 1.8s ease-in-out infinite; }
+  @keyframes holiday-note-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .holiday-note { animation: none; } }
   .warranty-note {
     color: #ff5959;
     font-weight: 700;
