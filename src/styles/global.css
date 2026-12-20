@@ -15,9 +15,10 @@
   z-index: 2;
   width: 165px;
   padding: 10px 10px 10px 15px;
-  border-left: 1px solid rgba(255,255,255,.7);
-  background: rgba(5,12,17,.62);
-  border-radius: 0 0 0 6px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-top: 0;
+  background: rgba(5,12,17,.86);
+  border-radius: 0 0 0 8px;
   box-shadow: 0 2px 12px rgba(0,0,0,.28);
   color: white;
   font-family: Arial, sans-serif;
