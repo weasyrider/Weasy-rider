@@ -55,8 +55,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .hero-turn-signals { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
   .hero-turn-signals span {
     position: absolute;
-    left: 46.8%;
-    top: 70%;
+    left: 43.5%;
+    top: 60%;
     width: 12px;
     height: 9px;
     border-radius: 50%;
@@ -65,8 +65,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     box-shadow: 0 0 7px 3px #ff9f1c, 0 0 18px 8px rgba(255,159,28,.95);
     animation: hero-signal-blink 1s steps(2, end) infinite;
   }
-  .hero-turn-signals span:nth-child(2) { left: 56%; }
-  .hero-turn-signals span:nth-child(3) { left: 62%; top: 62%; }
+  .hero-turn-signals span:nth-child(2) { left: 56%; top: 60%; }
+  .hero-turn-signals span:nth-child(3) { left: 62%; top: 55%; }
   @keyframes hero-signal-blink {
     0%, 45%, 100% { opacity: 1; }
     50%, 95% { opacity: .2; box-shadow: 0 0 2px 1px rgba(255,159,28,.35); }
