@@ -523,7 +523,7 @@
 
 /* Simulation de chaussée qui défile sous la moto, sans déplacer la photo */
 .hero{isolation:isolate;overflow:hidden}
-.hero-road-motion{position:absolute;z-index:0;inset:0;pointer-events:none;background-image:url('/images/road-texture.svg?v=road4');background-repeat:repeat;background-size:120vw auto;mask-image:url('/images/road-mask.svg?v=8f6dc9a');mask-repeat:no-repeat;mask-size:cover;mask-position:center center;animation:road-surface-scroll 1.2s linear infinite}
+.hero-road-motion{position:absolute;z-index:0;inset:0;pointer-events:none;background-image:url('/images/road-texture.svg?v=road4');background-repeat:repeat;background-size:120vw auto;mask-image:url('/images/road-mask.svg?v=mask2');mask-mode:luminance;mask-repeat:no-repeat;mask-size:cover;mask-position:center center;animation:road-surface-scroll 1.2s linear infinite}
 .hero-copy{position:relative;z-index:1}
 @keyframes road-surface-scroll{to{background-position:0 calc(100vw * .487385)}}
 @media(max-width:760px){.hero-road-motion{mask-position:57% center}}

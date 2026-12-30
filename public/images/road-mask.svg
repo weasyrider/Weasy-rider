@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1728 1024" preserveAspectRatio="none" style="mask-type:luminance">
-  <path d="M0 760 L1728 640 L1728 1024 L0 1024Z" fill="white" />
+  <path d="M0 700 L1728 560 L1728 1024 L0 1024Z" fill="white" />
   <ellipse cx="825" cy="820" rx="103" ry="190" fill="black" />
   <ellipse cx="1045" cy="735" rx="82" ry="125" fill="black" />
-  <path d="M800 525 L1090 505 L1135 780 L1065 850 L920 850 L850 730Z" fill="black" />
+  <path d="M760 505 L1110 490 L1170 820 L1090 900 L850 870 L790 730Z" fill="black" />
 </svg>
