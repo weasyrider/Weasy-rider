@@ -54,7 +54,7 @@ export function initializeWarningDemo(messages) {
       ignitionButton.textContent = ignition ? messages.removeKey : messages.insertKey;
       ignitionStatus.textContent = ignition ? messages.ignitionOn : messages.ignitionOff;
       demo.classList.toggle('is-ignition-off', !ignition);
-      if (!ignition) {
+      if (!ignition && !movingKey) {
         window.clearTimeout(startupTimer);
         demo.classList.remove('is-dashboard-starting');
       }
