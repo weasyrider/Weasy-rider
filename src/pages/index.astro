@@ -69,7 +69,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .hero-turn-signals span:nth-child(3) { left: 62%; top: 55%; }
   @keyframes hero-signal-blink {
     0%, 45%, 100% { opacity: 1; }
-    50%, 95% { opacity: .2; box-shadow: 0 0 2px 1px rgba(255,159,28,.35); }
+    50%, 95% {
+      opacity: .7;
+      box-shadow: 0 0 5px 2px rgba(255,159,28,.8), 0 0 14px 6px rgba(255,159,28,.6);
+    }
   }
   @media (max-width: 760px) {
     .hero-turn-signals span { left: 25%; top: 65%; width: 9px; height: 7px; }
