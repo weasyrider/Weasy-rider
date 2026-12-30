@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1728 1024" preserveAspectRatio="none">
   <defs>
-    <pattern id="road" width="700" height="224" patternUnits="userSpaceOnUse">
-      <image href="moto-guzzi-v100-route-wr.png" x="0" y="-800" width="1728" height="1024" />
-      <animateTransform attributeName="patternTransform" type="translate" values="0 0;0 224" dur="1.3s" repeatCount="indefinite" />
+    <pattern id="road" width="650" height="94" patternUnits="userSpaceOnUse">
+      <image href="moto-guzzi-v100-route-wr.png" x="0" y="-930" width="1728" height="1024" />
+      <animateTransform attributeName="patternTransform" type="translate" values="0 0;0 94" dur="1.3s" repeatCount="indefinite" />
     </pattern>
     <mask id="road-only" maskUnits="userSpaceOnUse" x="0" y="0" width="1728" height="1024">
       <rect width="1728" height="1024" fill="black" />
