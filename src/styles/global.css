@@ -188,6 +188,34 @@
 }
 .is-ignition-off .dashboard-power-off { display: block; }
 .is-ignition-off .dashboard-indicator { visibility: hidden; }
+.dashboard-startup {
+  display: none;
+  position: absolute;
+  left: 36.8%;
+  top: 31.3%;
+  width: 25.3%;
+  height: 21.1%;
+  z-index: 2;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 6%;
+  color: #e8ebed;
+  background: radial-gradient(ellipse at 50% 47%, #192126 0%, #080d10 72%);
+  box-shadow: inset 0 0 14px rgba(0,0,0,.8);
+}
+.is-dashboard-starting .dashboard-startup { display: flex; animation: dashboard-startup-screen .32s ease-out both; }
+.dashboard-startup-eagle { width: 78%; height: 66%; overflow: visible; filter: drop-shadow(0 0 5px rgba(209,224,233,.55)); }
+.dashboard-startup-eagle .eagle-wing { fill: #dce1e4; stroke: #f5f7f8; stroke-width: .8; }
+.dashboard-startup-eagle .eagle-body { fill: #dce1e4; stroke: #f5f7f8; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+.is-dashboard-starting .dashboard-startup-eagle { transform-origin: center; animation: dashboard-eagle-unfold 1.35s cubic-bezier(.17,.72,.24,1) both; }
+.dashboard-startup-name { margin-top: -1%; font-size: clamp(8px, 1.35vw, 18px); font-weight: 800; letter-spacing: .19em; text-shadow: 0 0 8px rgba(225,235,240,.5); }
+.is-dashboard-starting .dashboard-startup-name { animation: dashboard-name-appear .8s ease-out .65s both; }
+@keyframes dashboard-startup-screen { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dashboard-eagle-unfold { from { opacity: .15; transform: scale(.28); filter: drop-shadow(0 0 0 rgba(209,224,233,0)); } to { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 5px rgba(209,224,233,.55)); } }
+@keyframes dashboard-name-appear { from { opacity: 0; letter-spacing: .55em; } to { opacity: 1; letter-spacing: .19em; } }
+@media (prefers-reduced-motion: reduce) { .is-dashboard-starting .dashboard-startup, .is-dashboard-starting .dashboard-startup-eagle, .is-dashboard-starting .dashboard-startup-name { animation: none; } }
 .warning-ignition {
   display: flex;
   flex-wrap: wrap;

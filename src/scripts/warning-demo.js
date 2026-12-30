@@ -16,6 +16,12 @@ export function initializeWarningDemo(messages) {
     let ignition = true;
     let movingKey = false;
     const keyImage = demo.querySelector('.ignition-moving-key');
+    let startupTimer = 0;
+    const startupScreen = document.createElement('div');
+    startupScreen.className = 'dashboard-startup';
+    startupScreen.setAttribute('aria-hidden', 'true');
+    startupScreen.innerHTML = '<svg class="dashboard-startup-eagle" viewBox="0 0 240 80" focusable="false"><path class="eagle-wing" d="M118 39C95 20 64 12 20 17c20 4 38 11 51 21-18-6-38-7-58-4 23 5 41 13 57 23-18-3-35-1-52 4 33 4 62-2 86-17l16 7 16-7c24 15 53 21 86 17-17-5-34-7-52-4 16-10 34-18 57-23-20-3-40-2-58 4 13-10 31-17 51-21-44-5-75 3-98 22-4-7-4-13-1-20l-7 11-7-11c3 7 3 13-1 20Z"/><path class="eagle-body" d="M120 31c-7 8-9 17-6 28l6 10 6-10c3-11 1-20-6-28Zm-5 7-9-5 6 11m13-6 9-5-6 11"/></svg><span class="dashboard-startup-name">MOTO GUZZI</span>';
+    demo.querySelector('.warning-image')?.append(startupScreen);
     let direction = null;
     let lastDirection = -Infinity;
     let timeout = 0;
@@ -48,6 +54,10 @@ export function initializeWarningDemo(messages) {
       ignitionButton.textContent = ignition ? messages.removeKey : messages.insertKey;
       ignitionStatus.textContent = ignition ? messages.ignitionOn : messages.ignitionOff;
       demo.classList.toggle('is-ignition-off', !ignition);
+      if (!ignition) {
+        window.clearTimeout(startupTimer);
+        demo.classList.remove('is-dashboard-starting');
+      }
     }
 
     ignitionButton.addEventListener('click', async () => {
@@ -62,6 +72,11 @@ export function initializeWarningDemo(messages) {
           ? (warning ? messages.active : initialHelp)
           : (warning ? messages.retained : messages.needsIgnition);
         render();
+        if (inserting) {
+          window.clearTimeout(startupTimer);
+          demo.classList.add('is-dashboard-starting');
+          startupTimer = window.setTimeout(() => demo.classList.remove('is-dashboard-starting'), 2800);
+        }
       };
       if (!keyImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setIgnition();
