@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 86" aria-hidden="true">
-  <path fill="#d51f32" d="M5 8h26l25 35 24-35h27L58 78z"/>
-  <path fill="#26333b" d="M105 8h43c27 0 39 11 39 30 0 17-11 27-30 30l29 10h-38l-40-23h40c9 0 14-5 14-13s-5-12-15-12h-16l-30 48z"/>
+  <defs>
+    <mask id="wr-cutout">
+      <rect width="195" height="86" fill="#fff" />
+      <path d="M58 78 104 8h26L84 78z" fill="#000" />
+    </mask>
+  </defs>
+  <path fill="#d51f32" mask="url(#wr-cutout)" d="M5 8h26l25 35 24-35h27L58 78z" />
+  <path fill="#514d4b" d="M105 8h43c27 0 39 11 39 30 0 17-11 27-30 30l29 10h-38l-40-23h40c9 0 14-5 14-13s-5-12-15-12h-16l-30 48z" />
 </svg>
