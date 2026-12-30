@@ -72,12 +72,12 @@ export function initializeWarningDemo(messages) {
           ? (warning ? messages.active : initialHelp)
           : (warning ? messages.retained : messages.needsIgnition);
         render();
-        if (inserting) {
-          window.clearTimeout(startupTimer);
-          demo.classList.add('is-dashboard-starting');
-          startupTimer = window.setTimeout(() => demo.classList.remove('is-dashboard-starting'), 2800);
-        }
       };
+      if (inserting) {
+        window.clearTimeout(startupTimer);
+        demo.classList.add('is-dashboard-starting');
+        startupTimer = window.setTimeout(() => demo.classList.remove('is-dashboard-starting'), 4000);
+      }
       if (!keyImage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         setIgnition();
         return;
