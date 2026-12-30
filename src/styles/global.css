@@ -520,11 +520,3 @@
 .legal-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:22px 64px;padding:18px 24px;background:#10171d;border-top:1px solid #ffffff22}.legal-footer a{color:#d5d8da;font-size:13px;font-weight:700;text-underline-offset:4px}.legal-footer a:hover{color:#fff}
 .model-presentations{padding:32px 7%;background:#17232b;color:#fff}.model-presentations h2{margin:0 0 14px;font-size:24px}.model-presentations p{margin:0 0 16px;line-height:1.6}.model-presentations ul{display:flex;flex-wrap:wrap;gap:16px 36px;list-style:none;padding:0;margin:0}.model-presentations a{color:#ff5959;text-underline-offset:4px;line-height:1.6}@media(max-width:760px){.model-presentations{padding:28px 24px}.model-presentations ul{flex-direction:column;gap:14px}}
 @media(min-width:1501px){.site-header{gap:20px}.brand{flex-basis:280px}.main-nav{gap:16px}.main-nav a{font-size:11px}.languages{gap:10px}}
-
-/* Simulation de chaussée qui défile sous la moto, sans déplacer la photo */
-.hero{isolation:isolate;overflow:hidden}
-.hero-road-motion{position:absolute;z-index:0;inset:0;pointer-events:none;background-image:url('/images/road-texture.svg?v=road4');background-repeat:repeat;background-size:120vw auto;mask-image:url('/images/road-mask.svg?v=mask2');mask-mode:luminance;mask-repeat:no-repeat;mask-size:cover;mask-position:center center;animation:road-surface-scroll 1.2s linear infinite}
-.hero-copy{position:relative;z-index:1}
-@keyframes road-surface-scroll{to{background-position:0 calc(100vw * .487385)}}
-@media(max-width:760px){.hero-road-motion{mask-position:57% center}}
-@media(prefers-reduced-motion:reduce){.hero-road-motion{animation-duration:3.2s}}
