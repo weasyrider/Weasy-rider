@@ -65,8 +65,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     box-shadow: 0 0 7px 3px #ff9f1c, 0 0 18px 8px rgba(255,159,28,.95);
     animation: hero-signal-blink 1s steps(2, end) infinite;
   }
-  .hero-turn-signals span:nth-child(2) { left: 56%; top: 64%; }
-  .hero-turn-signals span:nth-child(3) { left: 62%; top: 59%; }
+  .hero-turn-signals span:nth-child(2) { left: 60.5%; top: 64%; }
+  .hero-turn-signals span:nth-child(3) { left: 61.2%; top: 59%; }
   @keyframes hero-signal-blink {
     0%, 45%, 100% { opacity: 1; }
     50%, 95% {
@@ -76,8 +76,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   @media (max-width: 760px) {
     .hero-turn-signals span { left: 43.5%; top: 69%; width: 9px; height: 7px; }
-    .hero-turn-signals span:nth-child(2) { left: 56%; }
-    .hero-turn-signals span:nth-child(3) { left: 62%; top: 62%; }
+    .hero-turn-signals span:nth-child(2) { left: 60.5%; }
+    .hero-turn-signals span:nth-child(3) { left: 61.2%; top: 62%; }
   }
   @media (prefers-reduced-motion: reduce) { .hero-turn-signals span { animation: none; } }
   .holiday-note { margin: 0; padding: 15px 4%; background: #070e13; color: #62ff9c; text-align: center; font-size: 16px; line-height: 1.5; font-weight: 700; text-shadow: 0 0 8px rgba(98,255,156,.35); animation: holiday-note-blink 1.8s ease-in-out infinite; }
