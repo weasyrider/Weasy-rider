@@ -213,7 +213,9 @@
   text-align: center;
 }
 .holiday-note { margin: 0; padding: 15px 4%; background: #070e13; color: #62ff9c; text-align: center; font-size: 16px; line-height: 1.5; font-weight: 700; text-shadow: 0 0 8px rgba(98,255,156,.35); animation: holiday-note-blink 1.8s ease-in-out infinite; }
-.holiday-note strong { color: #ff5252; text-shadow: 0 0 8px rgba(255, 82, 82, .25); }
+.holiday-note strong { display: inline-block; color: #ff5252; text-shadow: 0 0 8px rgba(255, 82, 82, .25); animation: greeting-pulse 2s ease-in-out infinite; }
+@keyframes greeting-pulse { 0%, 100% { opacity: 1; text-shadow: 0 0 10px rgba(255, 82, 82, .55); } 50% { opacity: .6; text-shadow: 0 0 2px rgba(255, 82, 82, .1); } }
+@media (prefers-reduced-motion: reduce) { .holiday-note strong { animation: none; } }
 @keyframes asap-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
 .asap-name { animation: asap-blink 1.5s ease-in-out infinite; }
 @keyframes holiday-note-blink { 0%, 100% { opacity: 1; } 50% { opacity: .9; } }
