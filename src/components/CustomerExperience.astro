@@ -1,16 +1,30 @@
 ---
 import content from '../data/customer-confidence.json';
-interface Props { lang?: keyof typeof content }
+
+interface Props {
+  lang?: keyof typeof content;
+}
+
 const { lang = 'fr' } = Astro.props;
 const text = content[lang];
-const prefix = lang === 'fr' ? '' : `/${lang}`;
+const prefix = lang === 'fr' ? '' : '/' + lang;
 ---
-<section class="customer-experience" id="partager-experience" aria-labelledby={`experience-title-${lang}`}>
-  <div><p class="experience-eyebrow">{text.eyebrow}</p><h2 id={`experience-title-${lang}`}>{text.reviewTitle}</h2><p>{text.reviewIntro}</p></div>
-  <div><ul class="experience-prompts" aria-label={text.reviewTitle}>{text.prompts.map(prompt => <li>{prompt}</li>)}</ul><p>{text.reviewBody}</p><a class="experience-button" href={`${prefix}/contact/#haut-de-page`}>{text.share} <span aria-hidden="true">→</span></a><p class="experience-permission">{text.permission}</p></div>
+
+<section class="customer-experience" id="partager-experience" aria-labelledby={'experience-title-' + lang}>
+  <div><p class="experience-eyebrow">{text.eyebrow}</p><h2 id={'experience-title-' + lang}>{text.reviewTitle}</h2><p>{text.reviewIntro}</p></div>
+  <div><ul class="experience-prompts" aria-label={text.reviewTitle}>{text.prompts.map(prompt => <li>{prompt}</li>)}</ul><p>{text.reviewBody}</p><a class="experience-button" href={prefix + '/contact/#haut-de-page'}>{text.share} <span aria-hidden="true">→</span></a><p class="experience-permission">{text.permission}</p></div>
 </section>
-{lang === 'fr' && <section class="customer-testimonials" aria-labelledby="testimonials-title"><p class="experience-eyebrow">Retour client</p><h2 id="testimonials-title">Ils parlent de leur kit</h2><article class="testimonial"><p class="testimonial-author">Thierry</p><p class="testimonial-subject">Kit au top</p><p>Kit installé en 2H30 en prenant vraiment mon temps, tous fonctionne nickel et je trouve même mieux qu'un origine même si il n'y a pas de rappel visuel au tdb avec les flèches d'origine, avec celui là on garde notre capacité à indiquer un changement de direction tout en étant en mode warning, vraiment top, merci les gars et pi quand t'es le premier à le recevoir alors là t'es trop content, PREUM'SSSSSSSSSSSSSSSSSSSSS</p></article></section>}
+
+{lang === 'fr' && <section class="customer-testimonials" aria-labelledby="testimonials-title">
+  <p class="experience-eyebrow">Retour client</p>
+  <h2 id="testimonials-title">Ils parlent de leur kit</h2>
+  <article class="testimonial"><p class="testimonial-author">Thierry</p><p class="testimonial-subject">Kit au top</p><p>Kit installé en 2H30 en prenant vraiment mon temps, tous fonctionne nickel et je trouve même mieux qu'un origine même si il n'y a pas de rappel visuel au tdb avec les flèches d'origine, avec celui là on garde notre capacité à indiquer un changement de direction tout en étant en mode warning, vraiment top, merci les gars et pi quand t'es le premier à le recevoir alors là t'es trop content, PREUM'SSSSSSSSSSSSSSSSSSSSS</p></article>
+  <article class="testimonial"><p class="testimonial-author">Philippe</p><p class="testimonial-date">20 décembre 2026</p><p>J'ai pas pu résister à l'appel des warning, voilà c'est monté, j'ai juste limé le support de moteur de la bulle, je trouvais que les fils étaient trop pincés. Ça fonctionne nickel, faut juste s'y habituer. Encore une chose, les deux bouts de plastique blanc sortent du connecteur et empêchent celui-ci de se verrouiller, il faut les repousser. Appel de phares.</p></article>
+  <article class="testimonial"><p class="testimonial-author">Dieter</p><p class="testimonial-date">20 décembre 2026</p><p>Ça y est, j'ai installé mon kit aujourd'hui. Tout s'est passé sans aucun problème. Félicitations pour l'excellente notice en allemand ; même quelqu'un de très maladroit pourrait procéder à l'installation grâce à elle. Encore merci et bonne continuation.</p></article>
+  <article class="testimonial"><p class="testimonial-author">Éric</p><p class="testimonial-date">30 décembre 2026</p><p>Après avoir reçu le kit, je l'ai installé en suivant le mode opératoire. Tout fonctionne parfaitement, et je ne suis pas mécanicien. Ce message pour vous remercier, et bonne fête de fin d'année. Bonjour François, merci à vous pour la réalisation du kit. C'est ce qui m'avait fait hésiter lors de ma vente de la BMW pour l'achat de la Stelvio : le manque de warning. Vous avez proposé la solution à un tarif plus que raisonnable. Bien sûr que tu peux mettre mon commentaire, cela va sans dire.</p></article>
+</section>}
+
 <style>
 .customer-experience{display:grid;grid-template-columns:1fr 1.1fr;gap:38px;margin-top:32px;padding:30px 34px;border-radius:8px;background:#f2f0ea;color:#14212a}.customer-experience .experience-eyebrow{font-size:12px;letter-spacing:.1em;line-height:1.6;text-transform:uppercase;font-weight:bold;color:#b81128;margin:0 0 12px}.customer-experience h2{font-size:clamp(25px,2.6vw,34px);line-height:1.2;margin:0 0 18px}.customer-experience p{font-size:15px;line-height:1.65;margin:0 0 16px}.experience-prompts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 18px}.experience-prompts li{font-size:12px;background:#fff;border:1px solid #d5dad9;border-radius:4px;padding:7px 10px}.experience-button{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;padding:12px 22px;border-radius:5px;background:#c5122b;color:#fff;text-decoration:none;font-size:15px;font-weight:bold}.experience-button:hover{background:#e01b36}.experience-button:focus-visible{outline:2px solid #14212a;outline-offset:3px}.customer-experience .experience-permission{font-size:12px;line-height:1.6;color:#5a646a;margin:12px 0 0}@media(max-width:760px){.customer-experience{grid-template-columns:1fr;gap:10px;padding:24px 20px}.experience-button{display:flex;text-align:center}}
-.customer-testimonials{margin-top:24px;padding:28px 34px;border-radius:8px;background:#f2f0ea;color:#14212a}.customer-testimonials h2{margin:0 0 18px}.testimonial{padding:20px;background:#fff;border-left:4px solid #c5122b;border-radius:4px}.testimonial p{font-size:15px;line-height:1.65;margin:0 0 10px}.testimonial-author{font-weight:700;font-size:17px!important}.testimonial-subject{color:#b81128;font-weight:700}
+.customer-testimonials{margin-top:24px;padding:28px 34px;border-radius:8px;background:#f2f0ea;color:#14212a}.customer-testimonials h2{margin:0 0 18px}.testimonial{padding:20px;background:#fff;border-left:4px solid #c5122b;border-radius:4px}.testimonial p{font-size:15px;line-height:1.65;margin:0 0 10px}.testimonial-author{font-weight:700;font-size:17px!important}.testimonial-subject,.testimonial-date{color:#b81128;font-weight:700}
 </style>
